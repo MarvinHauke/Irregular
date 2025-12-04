@@ -21,11 +21,13 @@ Visit `http://localhost:5173`
 ### Install Documentation Tools
 
 **macOS (recommended):**
+
 ```bash
 brew install mkdocs-material
 ```
 
 **Linux/Windows:**
+
 ```bash
 pip install -r requirements.txt
 ```
@@ -202,18 +204,9 @@ Irregular/
 
 ```css
 /* Dark base colors */
---color-noir: #0a0a0f
---color-void: #13131a
---color-slate: #1a1a24
---color-steel: #2a2a38
-
-/* Text colors */
---color-fog: #c0c0d0
---color-mist: #8b8b9f
-
-/* Neon accents */
---color-cyan: #00ffff
---color-magenta: #ff00ff
+--color-noir: #0a0a0f --color-void: #13131a --color-slate: #1a1a24 --color-steel: #2a2a38
+	/* Text colors */ --color-fog: #c0c0d0 --color-mist: #8b8b9f /* Neon accents */
+	--color-cyan: #00ffff --color-magenta: #ff00ff;
 ```
 
 ### Typography Classes
@@ -233,6 +226,7 @@ Irregular/
 ### TypeScript (`tsconfig.json`)
 
 Configured for SvelteKit with path aliases:
+
 - `$lib` → `src/lib`
 - `$app` → `.svelte-kit/...`
 
@@ -269,6 +263,7 @@ vercel
 Documentation automatically deploys to GitHub Pages on push to main.
 
 **Enable GitHub Pages:**
+
 1. Go to repository Settings → Pages
 2. Set Source to "GitHub Actions"
 3. Push to main branch
