@@ -20,17 +20,22 @@
 	import { resolve } from '$app/paths';
 	import { Menu, X } from 'lucide-svelte';
 	import Container from '../ui/Container.svelte';
+	import Button from '../ui/Button.svelte';
 
 	let mobileMenuOpen = $state(false);
 
 	/**
 	 * Navigation menu items
-	 * @type {Array<{href: string, label: string}>}
+	 * @type {Array<{href: string, label: string, submenu?: Array<{href: string, label: string}>}>}
 	 */
 	const navLinks = [
 		{ href: '/', label: 'Home' },
 		{ href: '/blog', label: 'Blog' },
-		{ href: '/about', label: 'About' },
+		{
+			href: '/about',
+			label: 'About',
+			submenu: [{ href: '/about/team', label: 'Team' }]
+		},
 		{ href: '/contact', label: 'Contact' }
 	];
 
@@ -73,19 +78,9 @@
 			<!-- Desktop Navigation -->
 			<div class="hidden md:flex md:items-center md:space-x-12 lg:space-x-16">
 				{#each navLinks as link (link.href)}
-					<a
-						href={resolve(link.href)}
-						class="relative font-medium tracking-wide uppercase transition-colors duration-200 {isActive(
-							link.href
-						)
-							? 'text-[--color-cyan]'
-							: 'text-body hover:text-[--color-cyan]'}"
-					>
+					<Button variant="nav" href={link.href} active={isActive(link.href)}>
 						{link.label}
-						{#if isActive(link.href)}
-							<span class="absolute -bottom-[21px] left-0 h-[2px] w-full bg-[--color-cyan]"></span>
-						{/if}
-					</a>
+					</Button>
 				{/each}
 			</div>
 
@@ -108,19 +103,16 @@
 	{#if mobileMenuOpen}
 		<div class="border-b border-[--color-steel] md:hidden">
 			<Container size="full">
-				<div class="pt-7 pb-7">
+				<div class="pt-7 pb-7 space-y-2">
 					{#each navLinks as link (link.href)}
-						<a
-							href={resolve(link.href)}
+						<Button
+							variant="nav-mobile"
+							href={link.href}
+							active={isActive(link.href)}
 							onclick={closeMenu}
-							class="block py-1 font-medium tracking-wide uppercase transition-colors {isActive(
-								link.href
-							)
-								? 'text-[--color-cyan]'
-								: 'hover:text-[--color-cyan]'}"
 						>
 							{link.label}
-						</a>
+						</Button>
 					{/each}
 				</div>
 			</Container>

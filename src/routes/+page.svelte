@@ -24,8 +24,8 @@
 				life with precision and expertise.
 			</p>
 			<div class="flex flex-wrap justify-center gap-4">
-				<Button variant="primary" size="lg" href="/blog">Get Started</Button>
-				<Button variant="outline" size="lg" href="/about">View Portfolio</Button>
+				<Button variant="primary" size="lg" href="/contact">Contact</Button>
+				<Button variant="outline" size="lg" href="/blog">View References</Button>
 			</div>
 		</div>
 	</Container>
@@ -80,11 +80,11 @@
 <section class="py-20 md:py-32">
 	<Container size="md">
 		<div class="cta-box">
-			<h2 class="heading-2 mb-6">Ready to Get Started?</h2>
+			<h2 class="heading-2 mb-6">Do you want to know more about us?</h2>
 			<p class="text-lead mb-8">
 				Get in touch to discuss your synth repair and circuit care needs. We're here to help.
 			</p>
-			<Button variant="primary" size="lg">Contact Us</Button>
+			<Button variant="primary" href="/about" size="lg">Contact Us</Button>
 		</div>
 	</Container>
 </section>

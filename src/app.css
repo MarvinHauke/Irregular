@@ -70,6 +70,129 @@
 }
 
 @layer components {
+	/* Interactive Highlights & Hover Effects */
+
+	/* Glow Effects */
+	.glow-cyan {
+		text-shadow:
+			0 0 10px rgba(231, 212, 105, 0.8),
+			0 0 20px rgba(231, 212, 105, 0.5),
+			0 0 30px rgba(231, 212, 105, 0.3);
+	}
+
+	.glow-orange {
+		text-shadow:
+			0 0 10px rgba(193, 107, 55, 0.8),
+			0 0 20px rgba(193, 107, 55, 0.5),
+			0 0 30px rgba(193, 107, 55, 0.3);
+	}
+
+	.glow-magenta {
+		text-shadow:
+			0 0 10px rgba(182, 1, 4, 0.8),
+			0 0 20px rgba(182, 1, 4, 0.5),
+			0 0 30px rgba(182, 1, 4, 0.3);
+	}
+
+	/* Border Glow Effects */
+	.border-glow-cyan {
+		box-shadow:
+			0 0 10px rgba(231, 212, 105, 0.5),
+			0 0 20px rgba(231, 212, 105, 0.3),
+			inset 0 0 10px rgba(231, 212, 105, 0.2);
+	}
+
+	.border-glow-orange {
+		box-shadow:
+			0 0 10px rgba(193, 107, 55, 0.5),
+			0 0 20px rgba(193, 107, 55, 0.3),
+			inset 0 0 10px rgba(193, 107, 55, 0.2);
+	}
+
+	.border-glow-magenta {
+		box-shadow:
+			0 0 10px rgba(182, 1, 4, 0.5),
+			0 0 20px rgba(182, 1, 4, 0.3),
+			inset 0 0 10px rgba(182, 1, 4, 0.2);
+	}
+
+	/* Hover Underline Effects */
+	.hover-underline-cyan {
+		@apply relative;
+	}
+
+	.hover-underline-cyan::after {
+		content: '';
+		@apply absolute bottom-0 left-0 h-0.5 w-0 bg-[--color-cyan] transition-all duration-300;
+	}
+
+	.hover-underline-cyan:hover::after {
+		@apply w-full;
+	}
+
+	.hover-underline-orange::after {
+		content: '';
+		@apply absolute bottom-0 left-0 h-0.5 w-0 bg-[--color-orange] transition-all duration-300;
+	}
+
+	.hover-underline-orange:hover::after {
+		@apply w-full;
+	}
+
+	.hover-underline-magenta::after {
+		content: '';
+		@apply absolute bottom-0 left-0 h-0.5 w-0 bg-[--color-magenta] transition-all duration-300;
+	}
+
+	.hover-underline-magenta:hover::after {
+		@apply w-full;
+	}
+
+	/* Selected/Active State */
+	.selected-cyan {
+		@apply border-[--color-cyan] bg-[--color-cyan]/10;
+		box-shadow:
+			0 0 15px rgba(231, 212, 105, 0.4),
+			inset 0 0 15px rgba(231, 212, 105, 0.1);
+	}
+
+	.selected-orange {
+		@apply border-[--color-orange] bg-[--color-orange]/10;
+		box-shadow:
+			0 0 15px rgba(193, 107, 55, 0.4),
+			inset 0 0 15px rgba(193, 107, 55, 0.1);
+	}
+
+	.selected-magenta {
+		@apply border-[--color-magenta] bg-[--color-magenta]/10;
+		box-shadow:
+			0 0 15px rgba(182, 1, 4, 0.4),
+			inset 0 0 15px rgba(182, 1, 4, 0.1);
+	}
+
+	/* Interactive Card Hover */
+	.card-hover-cyan {
+		@apply transition-all duration-300;
+	}
+
+	.card-hover-cyan:hover {
+		@apply border-[--color-cyan]/50;
+		box-shadow: 0 0 20px rgba(231, 212, 105, 0.3);
+		transform: translateY(-2px);
+	}
+
+	.card-hover-orange:hover {
+		@apply border-[--color-orange]/50;
+		box-shadow: 0 0 20px rgba(193, 107, 55, 0.3);
+		transform: translateY(-2px);
+	}
+
+	.card-hover-magenta:hover {
+		@apply border-[--color-magenta]/50;
+		box-shadow: 0 0 20px rgba(182, 1, 4, 0.3);
+		transform: translateY(-2px);
+	}
+
 	/* Heading Styles */
 	.heading-1 {
 		@apply text-6xl font-bold tracking-wide uppercase md:text-8xl;

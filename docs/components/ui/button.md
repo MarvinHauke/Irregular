@@ -30,11 +30,11 @@ When you provide an `href` prop, the Button automatically renders as an anchor t
 
 ## Variants
 
-The Button supports four visual variants:
+The Button supports six visual variants:
 
 ### Primary (default)
 
-Bright cyan background for primary actions.
+Bright cyan background for primary actions. Hovers to magenta with sequencer light glow.
 
 ```svelte
 <Button variant="primary">
@@ -44,7 +44,7 @@ Bright cyan background for primary actions.
 
 ### Secondary
 
-Magenta background for secondary actions.
+Magenta background for secondary actions. Brightens on hover with enhanced glow.
 
 ```svelte
 <Button variant="secondary">
@@ -54,7 +54,7 @@ Magenta background for secondary actions.
 
 ### Outline
 
-Transparent with cyan border, fills on hover.
+Transparent with cyan border. Hovers to magenta border and text with glow.
 
 ```svelte
 <Button variant="outline">
@@ -64,11 +64,39 @@ Transparent with cyan border, fills on hover.
 
 ### Ghost
 
-Minimal styling with hover effects.
+Minimal styling with hover effects. Hovers to slate background with magenta text.
 
 ```svelte
 <Button variant="ghost">
   Ghost Button
+</Button>
+```
+
+### Nav (Desktop Navigation)
+
+Minimal navigation link styling for desktop. Active state shows magenta glow with underline indicator.
+
+```svelte
+<script>
+  import { page } from '$app/stores';
+
+  function isActive(path: string) {
+    return $page.url.pathname === path;
+  }
+</script>
+
+<Button variant="nav" href="/about" active={isActive('/about')}>
+  About
+</Button>
+```
+
+### Nav Mobile (Mobile Navigation)
+
+Block-level navigation link for mobile menus. Active state shows magenta glow with left border.
+
+```svelte
+<Button variant="nav-mobile" href="/contact" active={isActive('/contact')}>
+  Contact
 </Button>
 ```
 
@@ -94,8 +122,9 @@ Three size options available:
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `variant` | `'primary' \| 'secondary' \| 'outline' \| 'ghost'` | `'primary'` | Visual style variant |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size of the button |
+| `variant` | `'primary' \| 'secondary' \| 'outline' \| 'ghost' \| 'nav' \| 'nav-mobile'` | `'primary'` | Visual style variant |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size of the button (not used for nav variants) |
+| `active` | `boolean` | `false` | Active state for nav variants |
 | `class` | `string` | `undefined` | Additional CSS classes |
 | `children` | `Snippet` | required | Button content |
 | ...rest | `HTMLButtonAttributes` | - | All standard button attributes |
@@ -104,9 +133,10 @@ Three size options available:
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `variant` | `'primary' \| 'secondary' \| 'outline' \| 'ghost'` | `'primary'` | Visual style variant |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size of the button |
+| `variant` | `'primary' \| 'secondary' \| 'outline' \| 'ghost' \| 'nav' \| 'nav-mobile'` | `'primary'` | Visual style variant |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size of the button (not used for nav variants) |
 | `href` | `string` | required | URL to navigate to |
+| `active` | `boolean` | `false` | Active state for nav variants |
 | `class` | `string` | `undefined` | Additional CSS classes |
 | `children` | `Snippet` | required | Link content |
 | ...rest | `HTMLAnchorAttributes` | - | All standard anchor attributes |
@@ -185,25 +215,46 @@ focus:ring-offset-2 focus:ring-offset-[--color-noir]
 **Primary:**
 ```css
 bg-[--color-cyan] text-[--color-noir]
-hover:bg-[--color-cyan]/90
+hover:bg-[--color-magenta] hover:text-[--color-fog]
+hover:shadow-[0_0_20px_rgba(182,1,4,0.6)]
 ```
 
 **Secondary:**
 ```css
-bg-[--color-magenta] text-white
-hover:bg-[--color-magenta]/90
+bg-[--color-magenta] text-[--color-fog]
+hover:brightness-125 hover:shadow-[0_0_20px_rgba(182,1,4,0.6)]
 ```
 
 **Outline:**
 ```css
 border-2 border-[--color-cyan] text-[--color-cyan]
-hover:bg-[--color-cyan] hover:text-[--color-noir]
+hover:border-[--color-magenta] hover:text-[--color-magenta]
+hover:shadow-[0_0_20px_rgba(182,1,4,0.5)]
 ```
 
 **Ghost:**
 ```css
 text-[--color-fog]
-hover:bg-[--color-slate] hover:text-[--color-cyan]
+hover:bg-[--color-slate] hover:text-[--color-magenta]
+hover:shadow-[0_0_15px_rgba(182,1,4,0.4)]
+```
+
+**Nav (Desktop):**
+```css
+font-medium tracking-wide uppercase transition-all
+/* Active state */
+glow-magenta text-[--color-magenta] + underline indicator
+/* Inactive hover */
+text-[--color-fog] hover:text-[--color-magenta] + JS glow effect
+```
+
+**Nav Mobile:**
+```css
+block py-3 px-4 font-medium tracking-wide uppercase
+/* Active state */
+glow-magenta text-[--color-magenta] bg-[--color-magenta]/5 border-l-4
+/* Inactive hover */
+text-[--color-fog] hover:text-[--color-magenta] hover:bg-[--color-slate]/50
 ```
 
 ## Accessibility
