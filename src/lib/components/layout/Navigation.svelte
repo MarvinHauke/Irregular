@@ -1,4 +1,21 @@
 <script lang="ts">
+	/**
+	 * Navigation Component
+	 *
+	 * A responsive navigation bar with mobile menu support. Features fixed positioning,
+	 * backdrop blur, and active link highlighting. Automatically collapses to a hamburger
+	 * menu on smaller screens.
+	 *
+	 * @component
+	 * @example
+	 * ```svelte
+	 * <!-- In +layout.svelte -->
+	 * <Navigation />
+	 * <main>
+	 *   <slot />
+	 * </main>
+	 * ```
+	 */
 	import { page } from '$app/stores';
 	import { resolve } from '$app/paths';
 	import { Menu, X } from 'lucide-svelte';
@@ -6,6 +23,10 @@
 
 	let mobileMenuOpen = $state(false);
 
+	/**
+	 * Navigation menu items
+	 * @type {Array<{href: string, label: string}>}
+	 */
 	const navLinks = [
 		{ href: '/', label: 'Home' },
 		{ href: '/blog', label: 'Blog' },
@@ -13,14 +34,25 @@
 		{ href: '/contact', label: 'Contact' }
 	];
 
+	/**
+	 * Check if the given path is the current active route
+	 * @param {string} path - The path to check
+	 * @returns {boolean} True if the path matches the current route
+	 */
 	function isActive(path: string): boolean {
 		return $page.url.pathname === path;
 	}
 
+	/**
+	 * Toggle the mobile menu open/closed state
+	 */
 	function toggleMenu() {
 		mobileMenuOpen = !mobileMenuOpen;
 	}
 
+	/**
+	 * Close the mobile menu
+	 */
 	function closeMenu() {
 		mobileMenuOpen = false;
 	}

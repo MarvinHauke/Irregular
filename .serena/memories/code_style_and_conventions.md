@@ -1,72 +1,90 @@
 # Code Style and Conventions
 
-## Formatting (Prettier)
+## Python (Remote Script)
 
-### General Settings
+### Naming
+- **Classes**: `PascalCase` (e.g., `LiveState`)
+- **Methods**: `snake_case` with leading underscore for private (e.g., `_handle_get_view`)
+- **Constants**: `UPPER_SNAKE_CASE` (e.g., `HOST`, `PORT`)
 
-- **Tabs**: Uses tabs for indentation (`useTabs: true`)
-- **Quotes**: Single quotes (`singleQuote: true`)
-- **Trailing Commas**: None (`trailingComma: "none"`)
-- **Line Width**: 100 characters (`printWidth: 100`)
+### Command Handlers
+- Pattern: `_handle_<command_name>(self, params=None)`
+- Always return dict with `{"success": True/False}` or data
+- Use try/except with error dict: `{"success": False, "error": str(e)}`
+- Access Live API only via `self.song()`, `self.application.view`
 
-### Plugins
+### Thread Safety
+- **Never** call `self.song()` directly from background thread
+- **Always** use `self._execute_in_main_thread(handler, params)` for Live API access
+- **Exception**: Read-only commands that don't touch `self.song()` (e.g., GET_VIEW)
 
-- `prettier-plugin-svelte` - Svelte formatting
-- `prettier-plugin-tailwindcss` - Tailwind class sorting
-- Tailwind stylesheet reference: `./src/app.css`
+### Logging
+- Use `self.log_message(f"Message: {variable}")`
+- Log command execution for debugging
+- Minimal logging for fast-path commands
 
-## Linting (ESLint)
+## Lua (Hammerspoon)
 
-### Configuration
+### Naming
+- **Modules**: lowercase (e.g., `liveState`)
+- **Functions**: `camelCase` (e.g., `selectFirstTrack`)
+- **Local variables**: `camelCase` (e.g., `appWatcher`)
 
-- Based on recommended configs from:
-  - `@eslint/js` (JavaScript)
-  - `typescript-eslint` (TypeScript)
-  - `eslint-plugin-svelte` (Svelte)
-  - `eslint-config-prettier` (Prettier compatibility)
+### Module Pattern
+```lua
+local M = {}
 
-### Rules
+-- Module-level storage (prevent garbage collection)
+local someWatcher = nil
 
-- `no-undef: off` - Disabled for TypeScript (as recommended by typescript-eslint)
+function M.setup()
+    -- Initialize
+end
 
-### File-Specific Settings
+function M.stop()
+    -- Cleanup
+end
 
-- Svelte files use TypeScript parser with `projectService` enabled
-- Extra file extensions: `.svelte`
-- Respects `.gitignore` patterns
+return M
+```
 
-## TypeScript Configuration
+### Eventtap Storage
+- **Always** store eventtaps at module level
+- **Never** create as local variables inside functions
+- **Always** add monitoring timer to auto-restart
 
-### Compiler Options
+### Command Wrappers
+```lua
+function M.commandName()
+    return sendCommand("COMMAND_NAME")
+end
+```
 
-- **Strict Mode**: Enabled (`strict: true`)
-- **Source Maps**: Enabled for debugging
-- **Module Resolution**: Bundler mode
-- **Additional Checks**:
-  - `allowJs: true` - Allow JavaScript files
-  - `checkJs: true` - Type-check JavaScript
-  - `forceConsistentCasingInFileNames: true`
-  - `esModuleInterop: true`
+## Documentation
 
-## Svelte Configuration
+### Python Docstrings
+```python
+def _handle_command(self, params=None):
+    """Handle COMMAND_NAME command
+    
+    Description of what it does.
+    """
+```
 
-### Preprocessors
+### Lua Comments
+```lua
+-- Single-line comment for explanations
+-- Function to do something
+```
 
-1. `vitePreprocess()` - Vite-based preprocessing
-2. `mdsvex()` - Markdown support
+## Error Handling
 
-### File Extensions
+### Python
+- Catch exceptions in handlers, return error dict
+- Log errors for debugging
+- Server must never crash on command errors
 
-- `.svelte` - Standard Svelte components
-- `.svx` - Markdown with Svelte
-
-## Naming Conventions
-
-- **Routes**: Use `+` prefix for special files (`+page.svelte`, `+layout.svelte`, `+server.ts`)
-- **Tests**: Use `.spec.ts` or `.test.ts` suffix
-- **Component Tests**: Use `.svelte.spec.ts` or `.svelte.test.ts`
-
-## Import Aliases
-
-- `$lib` - Alias for `src/lib` (SvelteKit built-in)
-- Additional aliases can be configured in `svelte.config.js`
+### Lua
+- Check return values from commands
+- Print errors to console
+- Eventtap callbacks should never throw

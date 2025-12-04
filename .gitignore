@@ -9,6 +9,15 @@ node_modules
 /.svelte-kit
 /build
 
+# Documentation
+/site
+/docs/api/generated
+.mkdocs_cache
+
+# Python virtual environment
+.venv
+venv
+
 # OS
 .DS_Store
 Thumbs.db

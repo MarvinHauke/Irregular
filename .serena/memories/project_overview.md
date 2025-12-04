@@ -1,46 +1,38 @@
-# Project Overview: Irregular
+# Project Overview: Ableton Live LSP
 
 ## Purpose
 
-This is a fresh SvelteKit project powered by the `sv` CLI tool. The project appears to be in its initial setup phase with default boilerplate content.
+Vim-like keybindings and LSP-style server functionality for Ableton Live. This project enables keyboard-driven control of Ableton Live through a Python Remote Script that exposes Live's API via a local socket server, controlled by Hammerspoon automation.
 
 ## Tech Stack
 
-### Core Framework
+### Python Remote Script (runs inside Ableton Live)
+- **Python 2.7** - Ableton Live's embedded Python interpreter
+- **Live API** - Ableton's Remote Script framework (`_Framework.ControlSurface`)
+- **Threading** - Background socket server with main thread execution via `schedule_message()`
+- **Socket Server** - TCP server on port 9001 for command/response communication
 
-- **Svelte 5** (v5.39.5) - Latest version with modern runes API
-- **SvelteKit** (v2.43.2) - Full-stack Svelte framework
-- **TypeScript** (v5.9.2) - Strict mode enabled
-- **Vite** (v7.1.7) - Build tool and dev server
+### Hammerspoon Automation (macOS)
+- **Lua** - Hammerspoon scripting language
+- **hs.eventtap** - Low-level keyboard event capture
+- **hs.application.watcher** - Detect Ableton Live open/close
+- **hs.timer** - Eventtap monitoring and auto-recovery
+- **netcat (nc)** - Socket communication with Remote Script
 
-### Styling
+## Architecture
 
-- **Tailwind CSS v4** (v4.1.13) - Utility-first CSS framework
-- **@tailwindcss/forms** - Form styling plugin
-- **@tailwindcss/typography** - Typography plugin
-- **mdsvex** (v0.12.6) - Markdown preprocessor for Svelte (supports `.svx` files)
+```
+Hammerspoon (Lua) → Socket (port 9001) → Remote Script (Python) → Live API
+```
 
-### Testing
-
-- **Vitest** (v3.2.4) - Unit testing framework
-  - Browser-based tests using Playwright provider for Svelte components
-  - Server-side tests in Node environment
-  - Separate test configurations for client and server code
-- **Playwright** (v1.55.1) - E2E testing framework
-- **vitest-browser-svelte** - Svelte-specific Vitest browser utilities
-
-### Code Quality
-
-- **ESLint** - Linting with TypeScript and Svelte support
-- **Prettier** - Code formatting with Svelte and Tailwind plugins
-- **svelte-check** - TypeScript checking for Svelte files
-
-### Deployment
-
-- **@sveltejs/adapter-vercel** - Configured for Vercel deployment
+**Key Design Patterns:**
+- **Thread-safe API calls**: Uses `schedule_message()` to execute Live API calls in main thread
+- **Fast path optimization**: Direct execution for read-only commands (GET_VIEW)
+- **Modular command registry**: Easy to add new commands
+- **Auto-recovery**: Eventtaps monitored every 5 seconds, app watcher stored at module level
 
 ## Project Type
 
-- Module-based project (`"type": "module"`)
-- Private package (not intended for npm publishing)
-- Version: 0.0.1 (early development stage)
+- **Development mode**: Uses symlinks for rapid iteration
+- **Version**: Early development
+- **Platform**: macOS only (Hammerspoon requirement)

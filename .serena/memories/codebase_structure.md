@@ -4,46 +4,52 @@
 
 ```
 /
-├── src/                      # Source code
-│   ├── lib/                  # Shared library code
-│   │   ├── assets/           # Static assets (favicon, etc.)
-│   │   └── index.ts          # Library exports
-│   ├── routes/               # SvelteKit routes
-│   │   ├── +page.svelte      # Homepage component
-│   │   ├── +layout.svelte    # Root layout
-│   │   └── page.svelte.spec.ts # Component tests
-│   ├── app.html              # HTML template
-│   ├── app.css               # Global styles (Tailwind imports)
-│   ├── app.d.ts              # TypeScript declarations
-│   └── demo.spec.ts          # Demo test file
-├── e2e/                      # E2E tests (Playwright)
-├── static/                   # Static assets served from root
-├── .svelte-kit/              # Generated SvelteKit files
-└── node_modules/             # Dependencies
+├── src/
+│   ├── remote_script/              # Python Remote Script (runs inside Ableton Live)
+│   │   ├── __init__.py            # Entry point with create_instance()
+│   │   └── LiveState.py           # Main controller with socket server
+│   └── hammerspoon/               # Lua automation scripts
+│       ├── ableton.lua            # Entry point - loads all modules
+│       ├── app_watcher.lua        # Detect Live open/close
+│       ├── config.lua             # Configuration (timeouts, etc.)
+│       ├── live_state.lua         # Socket communication with Remote Script
+│       ├── status_check.lua       # Connection verification
+│       ├── utils.lua              # createSequence, createDoubleTap helpers
+│       └── keys/                  # Keybinding modules
+│           ├── navigation.lua     # gg, G commands with eventtap monitoring
+│           ├── editing.lua        # dd, za commands
+│           └── views.lua          # Browser toggle
+├── README.md                       # Comprehensive documentation
+└── INSTALLATION.md                 # Legacy (merged into README)
 ```
 
 ## Key Files
 
-- **svelte.config.js**: SvelteKit configuration with mdsvex and Vercel adapter
-- **vite.config.ts**: Vite configuration with Tailwind plugin and Vitest setup
-- **tsconfig.json**: TypeScript configuration (strict mode)
-- **eslint.config.js**: ESLint configuration
-- **playwright.config.ts**: E2E test configuration
-- **.prettierrc**: Prettier formatting rules
+### Python Remote Script
 
-## File Extensions
+**LiveState.py** (300+ lines):
+- `LiveState` class extends `ControlSurface`
+- Socket server runs in daemon thread
+- Command handlers execute in main thread via `schedule_message()`
+- Observers for view changes (Session/Arrangement)
+- Command registry pattern for modularity
 
-- `.svelte` - Svelte components
-- `.svx` - Markdown files with Svelte support (mdsvex)
-- `.ts` - TypeScript files
-- `.spec.ts` / `.test.ts` - Test files
-- `.svelte.spec.ts` / `.svelte.test.ts` - Svelte component tests
+### Hammerspoon Scripts
 
-## Routing
+**ableton.lua**: Loads all keybinding modules
+**live_state.lua**: Socket client, sends commands via `nc`
+**app_watcher.lua**: Watches for Live launch/terminate events
+**utils.lua**: Helper functions for creating eventtaps
+**keys/*.lua**: Modular keybinding definitions
 
-SvelteKit uses file-based routing:
+## Installation Locations
 
-- `+page.svelte` - Route pages
-- `+layout.svelte` - Layout wrappers
-- `+server.ts` - API endpoints
-- `+page.ts` / `+page.server.ts` - Load functions
+- Remote Script: `~/Music/Ableton/User Library/Remote Scripts/LiveState/` (symlink)
+- Hammerspoon: `~/.hammerspoon/` (symlinks for dev)
+
+## Important Patterns
+
+1. **Module-level storage**: All watchers/eventtaps stored at module level to prevent garbage collection
+2. **Monitoring timers**: Every 5 seconds, check if eventtaps are still enabled
+3. **Thread-safe execution**: `_execute_in_main_thread()` + `schedule_message(0, ...)`
+4. **Fast path**: GET_VIEW skips thread switching for speed

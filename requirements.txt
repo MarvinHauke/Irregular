@@ -1,0 +1,10 @@
+# MkDocs dependencies for documentation
+#
+# On macOS, it's recommended to install via Homebrew:
+#   brew install mkdocs-material
+#
+# On other platforms or if you prefer pip:
+#   pip install -r requirements.txt
+
+mkdocs-material>=9.5.0
+pymdown-extensions>=10.7.0

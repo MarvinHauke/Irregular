@@ -1,6 +1,23 @@
 <script lang="ts">
+	/**
+	 * Footer Component
+	 *
+	 * Site footer with brand name, legal links (Impressum/Datenschutz), and copyright notice.
+	 * Features responsive layout that stacks on mobile and spreads horizontally on desktop.
+	 *
+	 * @component
+	 * @example
+	 * ```svelte
+	 * <!-- In +layout.svelte -->
+	 * <main>
+	 *   <slot />
+	 * </main>
+	 * <Footer />
+	 * ```
+	 */
 	import Container from '../ui/Container.svelte';
 
+	/** Current year for copyright notice */
 	const currentYear = new Date().getFullYear();
 </script>
 

@@ -1,95 +1,47 @@
 # Task Completion Checklist
 
-When completing a coding task, ensure the following steps are performed:
+When adding new features or fixing bugs, ensure:
 
-## 1. Code Quality Checks
+## Code Changes
 
-### Type Checking
+- [ ] Python syntax valid: `python3 -m py_compile src/remote_script/LiveState.py`
+- [ ] Command handler added to `_register_commands()`
+- [ ] Thread safety: Use `_execute_in_main_thread()` for Live API access
+- [ ] Error handling: Try/except with proper error dict
+- [ ] Logging: Add appropriate `self.log_message()` calls
+- [ ] Lua wrapper added to `live_state.lua`
+- [ ] Keybinding registered in appropriate module
+- [ ] Module-level storage for watchers/eventtaps
 
-```bash
-npm run check
-```
+## Testing
 
-- Ensures TypeScript types are correct
-- Validates Svelte component types
-- Must pass with no errors
+- [ ] Reload Ableton Remote Script (Preferences → toggle)
+- [ ] Reload Hammerspoon config (Menu → Reload Config)
+- [ ] Test command manually: `echo "COMMAND" | nc 127.0.0.1 9001`
+- [ ] Test keybinding in Ableton Live
+- [ ] Check Ableton's Log.txt for errors
+- [ ] Check Hammerspoon console for errors
+- [ ] Test after view toggle (Session ↔ Arrangement)
+- [ ] Test after closing/reopening Ableton
 
-### Linting
+## Performance
 
-```bash
-npm run lint
-```
+- [ ] Response time < 100ms for user-facing commands
+- [ ] No blocking operations in command handlers
+- [ ] Fast-path commands skip thread switching
+- [ ] Minimal logging for frequently-called commands
 
-- Checks code style with Prettier
-- Validates ESLint rules
-- Must pass with no errors
+## Documentation
 
-If linting fails, format the code:
+- [ ] Update README.md with new features
+- [ ] Add command to "Available Commands" table
+- [ ] Update keybindings section if applicable
+- [ ] Add troubleshooting tips if needed
 
-```bash
-npm run format
-```
+## Known Issues to Avoid
 
-## 2. Testing
-
-### Unit Tests
-
-```bash
-npm run test:unit -- --run
-```
-
-- Run all Vitest unit tests
-- Includes both client (browser) and server tests
-- All tests must pass
-
-### E2E Tests (if applicable)
-
-```bash
-npm run test:e2e
-```
-
-- Run Playwright E2E tests
-- Required if user-facing features were changed
-- All tests must pass
-
-Or run all tests at once:
-
-```bash
-npm test
-```
-
-## 3. Build Verification
-
-```bash
-npm run build
-```
-
-- Ensures production build succeeds
-- Verifies no build-time errors
-- Required before deployment
-
-## 4. Git Workflow (if changes are ready to commit)
-
-Only commit if explicitly requested by the user:
-
-```bash
-git add .
-git commit -m "descriptive message"
-```
-
-## Summary Checklist
-
-- [ ] Type check passes (`npm run check`)
-- [ ] Linting passes (`npm run lint`)
-- [ ] Code is formatted (`npm run format`)
-- [ ] Unit tests pass (`npm run test:unit -- --run`)
-- [ ] E2E tests pass if applicable (`npm run test:e2e`)
-- [ ] Production build succeeds (`npm run build`)
-- [ ] Changes committed if requested by user
-
-## Notes
-
-- Always run type checking and linting before committing
-- Format code automatically with `npm run format` if linting fails
-- Run the full test suite (`npm test`) to ensure everything works
-- Build the project to catch any production-only issues
+- ❌ Don't call `self.song()` from background thread
+- ❌ Don't create eventtaps as local variables
+- ❌ Don't skip error handling in command handlers
+- ❌ Don't forget to start watchers/eventtaps
+- ❌ Don't use `schedule_message(1, ...)` (use 0 for speed)

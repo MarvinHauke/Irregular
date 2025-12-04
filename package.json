@@ -14,7 +14,11 @@
 		"lint": "prettier --check . && eslint .",
 		"test:unit": "vitest",
 		"test": "npm run test:unit -- --run && npm run test:e2e",
-		"test:e2e": "playwright test"
+		"test:e2e": "playwright test",
+		"docs:typedoc": "typedoc",
+		"docs:serve": "mkdocs serve",
+		"docs:build": "npm run docs:typedoc && mkdocs build",
+		"docs:deploy": "npm run docs:build && mkdocs gh-deploy"
 	},
 	"devDependencies": {
 		"@eslint/compat": "^1.4.0",
@@ -33,6 +37,7 @@
 		"eslint-plugin-svelte": "^3.12.4",
 		"globals": "^16.4.0",
 		"mdsvex": "^0.12.6",
+		"mkdocs-material": "^0.0.1-security",
 		"playwright": "^1.55.1",
 		"prettier": "^3.6.2",
 		"prettier-plugin-svelte": "^3.4.0",
@@ -40,6 +45,8 @@
 		"svelte": "^5.39.5",
 		"svelte-check": "^4.3.2",
 		"tailwindcss": "^4.1.13",
+		"typedoc": "^0.28.15",
+		"typedoc-plugin-markdown": "^4.9.0",
 		"typescript": "^5.9.2",
 		"typescript-eslint": "^8.44.1",
 		"vite": "^7.1.7",

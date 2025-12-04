@@ -1,17 +1,79 @@
 # Development Workflow
 
-## Dev Server
+## Setup
 
-The user already runs the dev server manually. **DO NOT** start the dev server with `npm run dev` unless explicitly asked.
+1. **Symlink Remote Script**:
+   ```bash
+   ln -s "$(pwd)/src/remote_script" ~/Music/Ableton/User\ Library/Remote\ Scripts/LiveState
+   ```
 
-The dev server is typically running at `http://localhost:5174/` (or similar port if 5173 is taken).
+2. **Symlink Hammerspoon Scripts**:
+   ```bash
+   mkdir -p ~/.hammerspoon/keys
+   ln -s "$(pwd)/src/hammerspoon/ableton.lua" ~/.hammerspoon/
+   ln -s "$(pwd)/src/hammerspoon/app_watcher.lua" ~/.hammerspoon/
+   ln -s "$(pwd)/src/hammerspoon/config.lua" ~/.hammerspoon/
+   ln -s "$(pwd)/src/hammerspoon/live_state.lua" ~/.hammerspoon/
+   ln -s "$(pwd)/src/hammerspoon/status_check.lua" ~/.hammerspoon/
+   ln -s "$(pwd)/src/hammerspoon/utils.lua" ~/.hammerspoon/
+   ln -s "$(pwd)/src/hammerspoon/keys/navigation.lua" ~/.hammerspoon/keys/
+   ln -s "$(pwd)/src/hammerspoon/keys/editing.lua" ~/.hammerspoon/keys/
+   ln -s "$(pwd)/src/hammerspoon/keys/views.lua" ~/.hammerspoon/keys/
+   ```
 
-## Workflow Notes
+3. **Enable in Ableton**: Preferences → Link/Tempo/MIDI → Control Surface → "LiveState"
 
-- User prefers to manage the dev server themselves
-- Hot module replacement (HMR) automatically reloads changes
-- Only mention checking the browser after making changes, don't run server commands
+## Testing
 
-## When Making Changes
+### Test Remote Script
+```bash
+# Check if server is running
+lsof -i :9001
 
-After editing files, simply remind the user that changes will be visible in the browser thanks to HMR, rather than running any server commands.
+# Test commands
+echo "GET_VIEW" | nc 127.0.0.1 9001
+echo "GET_STATE" | nc 127.0.0.1 9001
+echo "SELECT_FIRST_TRACK" | nc 127.0.0.1 9001
+```
+
+### Test Hammerspoon
+Open Hammerspoon console and run:
+```lua
+liveState = require("live_state")
+liveState.getCurrentView()
+liveState.selectFirstTrack()
+```
+
+### Check Logs
+```bash
+# Ableton's log
+tail -f ~/Library/Preferences/Ableton/Live\ */Log.txt
+
+# Hammerspoon console
+# Menu bar icon → Console
+```
+
+## Iteration Cycle
+
+1. **Edit Python**: Changes reflected after reloading Remote Script in Ableton (Preferences → toggle off/on)
+2. **Edit Lua**: Changes reflected after reloading Hammerspoon (Menu bar → Reload Config)
+3. **Verify**: Test in Ableton Live, check console output
+
+## Debugging
+
+### Python Side
+- Add: `self.log_message("Debug: ...")`
+- View: `tail -f ~/Library/Preferences/Ableton/Live\ */Log.txt`
+- Syntax check: `python3 -m py_compile src/remote_script/LiveState.py`
+
+### Lua Side
+- Add: `print("Debug: ...")`
+- View: Hammerspoon Console (Menu bar icon)
+- Monitor eventtaps: Look for "WARNING - eventtap was disabled" messages
+
+## Adding New Commands
+
+1. **Python**: Add handler in `LiveState.py`, register in `_register_commands()`
+2. **Lua**: Add wrapper in `live_state.lua`
+3. **Keybinding**: Add to appropriate module in `keys/`
+4. **Test**: Reload both Ableton and Hammerspoon
