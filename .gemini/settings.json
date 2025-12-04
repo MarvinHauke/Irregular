@@ -1,0 +1,54 @@
+{
+	"mcpServers": {
+		"github": {
+			"command": "npx",
+			"args": ["-y", "@modelcontextprotocol/server-github"],
+			"env": {
+				"GITHUB_TOKEN": "GITHUB_TOKEN"
+			}
+		},
+		"svelte": {
+			"type": "stdio",
+			"command": "npx",
+			"args": ["-y", "@sveltejs/mcp"],
+			"env": {}
+		},
+		"chrome-devtools": {
+			"command": "npx",
+			"args": ["-y", "chrome-devtools-mcp@latest"]
+		},
+		"playwright": {
+			"command": "npx",
+			"args": ["@playwright/mcp@latest"]
+		},
+		"supabase": {
+			"command": "npx",
+			"args": ["-y", "@supabase/mcp-server-supabase@latest", "--project-ref=your-project-name"],
+			"env": {
+				"SUPABASE_ACCESS_TOKEN": "your-access-token"
+			}
+		},
+		"context7": {
+			"httpUrl": "https://mcp.context7.com/mcp",
+			"headers": {
+				"CONTEXT7_API_KEY": "CONTEXT7_API_KEY",
+				"Accept": "application/json, text/event-stream"
+			}
+		},
+		"serena": {
+			"type": "stdio",
+			"command": "uvx",
+			"args": [
+				"--from",
+				"git+https://github.com/oraios/serena",
+				"serena",
+				"start-mcp-server",
+				"--context",
+				"ide-assistant",
+				"--project",
+				"/Users/pforsten/Development/svelte/Irregular"
+			],
+			"env": {}
+		}
+	}
+}

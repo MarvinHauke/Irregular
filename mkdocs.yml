@@ -66,6 +66,7 @@ nav:
       - Overview: design-system/overview.md
       - Colors: design-system/colors.md
       - Typography: design-system/typography.md
+      - Hover Interactions: design-system/hover-interactions.md
   - Components:
       - UI Components:
           - Button: components/ui/button.md
@@ -75,8 +76,13 @@ nav:
       - Layout Components:
           - Navigation: components/layout/navigation.md
           - Footer: components/layout/footer.md
+  - Resources:
+      - Cheat Sheet: resources/cheat-sheet.md
+  - Contributing:
+      - Documentation Guide: contributing/documentation-guide.md
   - API Reference:
       - Overview: api/index.md
+      - Generated Index: api/generated/README.md
 
 extra:
   social:

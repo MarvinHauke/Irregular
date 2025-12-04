@@ -243,9 +243,9 @@ npm run check
 ## 📖 Learn More
 
 - [Full Documentation](http://127.0.0.1:8000/Irregular/)
-- [README.md](README.md) - Project overview
-- [SETUP.md](SETUP.md) - Detailed setup
-- [DOCUMENTATION.md](DOCUMENTATION.md) - Docs guide
+- [Home](../index.md) - Project overview
+- [Setup Guide](../getting-started/installation.md) - Detailed setup
+- [Documentation Guide](../contributing/documentation-guide.md) - Docs guide
 
 ---
 

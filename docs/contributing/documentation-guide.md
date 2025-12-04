@@ -258,8 +258,8 @@ Create callouts for important information:
 Link to other documentation pages:
 
 ```markdown
-[Button Component](components/ui/button.md)
-[Design System](design-system/overview.md)
+[Button Component](../components/ui/button.md)
+[Design System](../design-system/overview.md)
 ```
 
 ## 🚀 Deployment
