@@ -1,22 +1,4 @@
 <script lang="ts">
-	/**
-	 * IconBox Component
-	 *
-	 * A decorative container for icons with consistent sizing and neon color theming.
-	 * Typically used with lucide-svelte icons to create visually appealing service or feature cards.
-	 *
-	 * @component
-	 * @example
-	 * ```svelte
-	 * <script>
-	 *   import { Wrench } from 'lucide-svelte';
-	 * </script>
-	 *
-	 * <IconBox color="cyan">
-	 *   {#snippet icon()}<Wrench />{/snippet}
-	 * </IconBox>
-	 * ```
-	 */
 	import type { Snippet } from 'svelte';
 
 	/**
