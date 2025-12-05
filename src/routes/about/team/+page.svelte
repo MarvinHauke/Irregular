@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Container, Card, Button } from '$lib';
-	import { Mail, Linkedin, Github, ArrowLeft } from 'lucide-svelte';
+	import { Mail, Linkedin, Github, ArrowLeft, User } from 'lucide-svelte';
 
 	interface TeamMember {
 		name: string;
@@ -10,6 +10,7 @@
 		email?: string;
 		linkedin?: string;
 		github?: string;
+		profileUrl?: string;
 	}
 
 	const teamMembers: TeamMember[] = [
@@ -17,7 +18,8 @@
 			name: 'Marvin Hauke',
 			role: 'Founder & Lead Technician',
 			bio: 'Expert in synth repair and circuit care with years of experience restoring vintage and modern instruments.',
-			email: 'marvin@irregular-instruments.com'
+			email: 'marvin@irregular-instruments.com',
+			profileUrl: '/about/team/marvin-hauek'
 		}
 	];
 </script>
@@ -79,6 +81,15 @@
 					<h3 class="heading-3 mb-2">{member.name}</h3>
 					<p class="text-body-secondary mb-4 font-semibold">{member.role}</p>
 					<p class="text-body-secondary mb-6">{member.bio}</p>
+
+					{#if member.profileUrl}
+						<div class="mb-6">
+							<Button variant="outline" href={member.profileUrl} size="sm">
+								<User size={16} class="mr-2" />
+								View Full Profile
+							</Button>
+						</div>
+					{/if}
 
 					<div class="flex gap-4">
 						{#if member.email}

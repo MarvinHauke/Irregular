@@ -90,7 +90,7 @@
 
 	const navClass = $derived(
 		variant === 'nav'
-			? `relative font-medium tracking-wide uppercase ${
+			? `group relative font-medium tracking-wide uppercase ${
 					active
 						? 'glow-magenta text-[--color-magenta]'
 						: 'text-[--color-fog] hover:text-[--color-magenta] transition-[color,text-shadow] duration-300 ease-in-out hover:[text-shadow:0_0_10px_rgba(182,1,4,0.8),0_0_20px_rgba(182,1,4,0.5),0_0_30px_rgba(182,1,4,0.3)]'
@@ -116,12 +116,27 @@
 		{@render children()}
 		{#if variant === 'nav' && active}
 			<span
-				class="absolute -bottom-[21px] left-0 h-[3px] w-full bg-[--color-magenta]"
+				class="absolute -bottom-[18px] left-1/2 h-[6px] w-[6px] -translate-x-1/2 rounded-full bg-[--color-magenta]"
 				style="
 					box-shadow:
-						0 0 8px rgba(182, 1, 4, 0.8),
-						0 0 15px rgba(182, 1, 4, 0.5),
-						0 2px 10px rgba(182, 1, 4, 0.4);
+						0 0 4px 1px rgba(182, 1, 4, 1),
+						0 0 8px 2px rgba(182, 1, 4, 0.8),
+						0 0 16px 3px rgba(182, 1, 4, 0.6),
+						0 4px 24px 4px rgba(182, 1, 4, 0.5),
+						0 6px 32px 6px rgba(182, 1, 4, 0.3);
+				"
+			></span>
+		{/if}
+		{#if variant === 'nav' && !active}
+			<span
+				class="absolute -bottom-[18px] left-1/2 h-[6px] w-[6px] -translate-x-1/2 rounded-full bg-[--color-magenta] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+				style="
+					box-shadow:
+						0 0 4px 1px rgba(182, 1, 4, 1),
+						0 0 8px 2px rgba(182, 1, 4, 0.8),
+						0 0 16px 3px rgba(182, 1, 4, 0.6),
+						0 4px 24px 4px rgba(182, 1, 4, 0.5),
+						0 6px 32px 6px rgba(182, 1, 4, 0.3);
 				"
 			></span>
 		{/if}
