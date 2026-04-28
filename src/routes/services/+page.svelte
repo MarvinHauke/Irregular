@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Container, Button, Card, IconBox } from '$lib';
 	import { clampText } from '$lib/actions/clampText';
+	import { scrollReveal } from '$lib/actions/scrollReveal';
 	import { services } from '$lib/data/services';
 	import { Wrench, Sparkles, Zap, Cpu, Code } from 'lucide-svelte';
 
@@ -43,10 +44,11 @@
 	<Container>
 		<h2 class="heading-2 mb-16 text-center">Hardware Services</h2>
 		<div class="grid gap-8 md:grid-cols-2 lg:grid-cols-2">
-			{#each hardwareServices as service}
+			{#each hardwareServices as service, i}
 				<a
 					href="/services/{service.id}"
 					class="block transition-transform duration-300 hover:scale-[1.02]"
+					use:scrollReveal={{ delay: i * 0.1 }}
 				>
 					<Card>
 						<IconBox color={service.iconColor}>
@@ -71,10 +73,11 @@
 	<Container>
 		<h2 class="heading-2 mb-16 text-center">Development Services</h2>
 		<div class="mx-auto grid max-w-2xl gap-8 md:grid-cols-1">
-			{#each developmentServices as service}
+			{#each developmentServices as service, i}
 				<a
 					href="/services/{service.id}"
 					class="block transition-transform duration-300 hover:scale-[1.02]"
+					use:scrollReveal={{ delay: i * 0.1 }}
 				>
 					<Card>
 						<IconBox color={service.iconColor}>
@@ -97,7 +100,7 @@
 <!-- CTA Section -->
 <section class="py-20 md:py-32">
 	<Container size="md">
-		<div class="cta-box">
+		<div class="cta-box" use:scrollReveal={{ y: 16, duration: 0.5 }}>
 			<h2 class="heading-2 mb-6">Ready to Get Started?</h2>
 			<p class="text-lead mb-8">
 				Contact us to discuss your project needs. Whether it's repair, restoration, or custom

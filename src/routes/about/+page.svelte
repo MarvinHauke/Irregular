@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Container, Card, Button, IconBox } from '$lib';
 	import { Wrench, Heart, Users, Award } from 'lucide-svelte';
+	import { scrollReveal } from '$lib/actions/scrollReveal';
 </script>
 
 <svelte:head>
@@ -33,7 +34,7 @@
 <!-- Mission Section -->
 <section class="py-20 md:py-32 bg-[var(--color-surface-elevated)]">
 	<Container>
-		<div class="mx-auto max-w-3xl text-center">
+		<div class="mx-auto max-w-3xl text-center" use:scrollReveal={{ y: 16, duration: 0.6 }}>
 			<h2 class="heading-2 mb-8">Our Mission</h2>
 			<p class="text-lead mb-6">
 				Irregular Instruments is dedicated to providing expert synth repair and circuit care for
@@ -53,57 +54,65 @@
 	<Container>
 		<h2 class="heading-2 mb-16 text-center">What We Stand For</h2>
 		<div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-			<Card>
-				<IconBox>
-					{#snippet icon()}
-						<Wrench size={32} />
-					{/snippet}
-				</IconBox>
-				<h3 class="heading-3 mb-4">Expertise</h3>
-				<p class="text-body-secondary">
-					Deep technical knowledge of vintage and modern synthesizers, from circuit-level repairs
-					to complete restorations.
-				</p>
-			</Card>
+			<div use:scrollReveal={{ delay: 0 }}>
+				<Card>
+					<IconBox>
+						{#snippet icon()}
+							<Wrench size={32} />
+						{/snippet}
+					</IconBox>
+					<h3 class="heading-3 mb-4">Expertise</h3>
+					<p class="text-body-secondary">
+						Deep technical knowledge of vintage and modern synthesizers, from circuit-level repairs
+						to complete restorations.
+					</p>
+				</Card>
+			</div>
 
-			<Card>
-				<IconBox color="magenta">
-					{#snippet icon()}
-						<Heart size={32} />
-					{/snippet}
-				</IconBox>
-				<h3 class="heading-3 mb-4">Passion</h3>
-				<p class="text-body-secondary">
-					Every instrument tells a story. We treat each repair with the care and attention it
-					deserves.
-				</p>
-			</Card>
+			<div use:scrollReveal={{ delay: 0.1 }}>
+				<Card>
+					<IconBox color="magenta">
+						{#snippet icon()}
+							<Heart size={32} />
+						{/snippet}
+					</IconBox>
+					<h3 class="heading-3 mb-4">Passion</h3>
+					<p class="text-body-secondary">
+						Every instrument tells a story. We treat each repair with the care and attention it
+						deserves.
+					</p>
+				</Card>
+			</div>
 
-			<Card>
-				<IconBox>
-					{#snippet icon()}
-						<Users size={32} />
-					{/snippet}
-				</IconBox>
-				<h3 class="heading-3 mb-4">Community</h3>
-				<p class="text-body-secondary">
-					Building relationships with musicians and collectors who share our love for electronic
-					instruments.
-				</p>
-			</Card>
+			<div use:scrollReveal={{ delay: 0.2 }}>
+				<Card>
+					<IconBox>
+						{#snippet icon()}
+							<Users size={32} />
+						{/snippet}
+					</IconBox>
+					<h3 class="heading-3 mb-4">Community</h3>
+					<p class="text-body-secondary">
+						Building relationships with musicians and collectors who share our love for electronic
+						instruments.
+					</p>
+				</Card>
+			</div>
 
-			<Card>
-				<IconBox color="magenta">
-					{#snippet icon()}
-						<Award size={32} />
-					{/snippet}
-				</IconBox>
-				<h3 class="heading-3 mb-4">Quality</h3>
-				<p class="text-body-secondary">
-					We don't compromise on quality. Every repair is done right, using proper techniques and
-					quality components.
-				</p>
-			</Card>
+			<div use:scrollReveal={{ delay: 0.3 }}>
+				<Card>
+					<IconBox color="magenta">
+						{#snippet icon()}
+							<Award size={32} />
+						{/snippet}
+					</IconBox>
+					<h3 class="heading-3 mb-4">Quality</h3>
+					<p class="text-body-secondary">
+						We don't compromise on quality. Every repair is done right, using proper techniques and
+						quality components.
+					</p>
+				</Card>
+			</div>
 		</div>
 	</Container>
 </section>

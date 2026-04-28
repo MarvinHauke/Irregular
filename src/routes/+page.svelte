@@ -2,6 +2,10 @@
 	import { page } from '$app/stores';
 	import { Container, Button, Card, IconBox, PostCard } from '$lib';
 	import { clampText } from '$lib/actions/clampText';
+	import { scrollReveal } from '$lib/actions/scrollReveal';
+	import { parallax } from '$lib/actions/parallax';
+	import PhysicsField from '$lib/components/ui/PhysicsField.svelte';
+	import LogoSvg from '$lib/components/ui/LogoSvg.svelte';
 	import { services } from '$lib/data/services';
 	import { postsFor } from '$lib/data/projects';
 	import { getLocale, localize, translate } from '$lib/i18n';
@@ -29,9 +33,13 @@
 </svelte:head>
 
 <!-- Hero -->
-<section class="border-b border-[var(--color-border)] py-16 md:py-24">
+<section class="relative overflow-hidden border-b border-[var(--color-border)] py-16 md:py-24">
+	<PhysicsField />
 	<Container size="md">
-		<div class="max-w-2xl">
+		<div class="relative z-10 max-w-2xl" use:parallax={{ speed: 0.3, y: 80 }}>
+			<div class="mb-6">
+				<LogoSvg width={220} />
+			</div>
 			<p class="mb-3 text-sm font-medium text-[var(--color-accent)]">{t('home.eyebrow')}</p>
 			<h1 class="heading-1 mb-5">{t('home.heroTitle')}</h1>
 			<p class="text-hero mb-8">{t('home.heroBody')}</p>
@@ -50,7 +58,7 @@
 <!-- Latest projects -->
 <section class="py-16 md:py-20">
 	<Container size="lg">
-		<div class="mb-8 flex items-end justify-between">
+		<div class="mb-8 flex items-end justify-between" use:scrollReveal>
 			<h2 class="heading-2">{t('home.latest.title')}</h2>
 			<a
 				href={localize('/projects', locale)}
@@ -64,8 +72,10 @@
 			<p class="text-body-secondary">{t('home.latest.empty')}</p>
 		{:else}
 			<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-				{#each latestPosts as post (post.slug)}
-					<PostCard {post} compact />
+				{#each latestPosts as post, i (post.slug)}
+					<div use:scrollReveal={{ delay: i * 0.08 }}>
+						<PostCard {post} compact />
+					</div>
 				{/each}
 			</div>
 		{/if}
@@ -81,10 +91,11 @@
 		</div>
 
 		<div class="grid gap-6 md:grid-cols-3">
-			{#each featuredServices as service (service.id)}
+			{#each featuredServices as service, i (service.id)}
 				<a
 					href={localize(`/services/${service.id}`, locale)}
 					class="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2"
+					use:scrollReveal={{ delay: i * 0.1 }}
 				>
 					<Card>
 						<IconBox>
@@ -112,7 +123,7 @@
 <!-- About / contact CTA -->
 <section class="py-16 md:py-20">
 	<Container size="md">
-		<div class="cta-box">
+		<div class="cta-box" use:scrollReveal={{ y: 16, duration: 0.5 }}>
 			<h2 class="heading-3 mb-3">{t('home.contact.title')}</h2>
 			<p class="text-body-secondary mb-6">{t('home.contact.body')}</p>
 			<Button variant="primary" href={localize('/contact', locale)}>

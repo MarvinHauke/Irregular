@@ -2,6 +2,7 @@
 	import { page } from '$app/stores';
 	import { Menu, X, ChevronDown } from 'lucide-svelte';
 	import Container from '../ui/Container.svelte';
+	import LogoSvg from '../ui/LogoSvg.svelte';
 	import { getLocale, localize, swapLocalePath, translate, type TranslationKey } from '$lib/i18n';
 
 	type NavLink = {
@@ -80,15 +81,10 @@
 			<!-- Wordmark -->
 			<a
 				href={localize('/', locale)}
-				class="flex items-center gap-2 text-[var(--color-text)] hover:text-[var(--color-accent)]"
+				class="flex items-center gap-2"
 				aria-label="Irregular Instruments"
 			>
-				<img
-					src="/projects/Logo.jpg"
-					alt="Irregular Instruments"
-					class="h-14 w-auto rounded"
-					height="32"
-				/>
+				<LogoSvg width={120} compact />
 			</a>
 
 			<!-- Desktop nav -->
