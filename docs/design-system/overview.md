@@ -1,15 +1,15 @@
 # Design System Overview
 
-The Irregular Instruments design system is built around a synth repair shop aesthetic, combining technical precision with vintage analog warmth.
+The Irregular Instruments design system is built around a synth repair shop aesthetic — warm, analog, and direct. Think 70s print design meets precision electronics.
 
 ## Philosophy
 
 The design language draws inspiration from:
 
-- **Vintage Synthesizers** - Analog warmth meets digital precision
-- **Repair Shop Aesthetics** - Technical, functional, honest
-- **Electronic Music Production** - Dark interfaces for extended sessions
-- **Neon Signage** - Visual hierarchy through vibrant accents
+- **Vintage Synthesizers** — Analog warmth meets circuit precision
+- **Repair Shop Aesthetics** — Technical, functional, honest
+- **70s Print & Signage** — Bold typography, warm accent colors, strong contrast
+- **Electronic Music Production** — Dark interfaces for extended sessions
 
 ## Core Principles
 
@@ -18,26 +18,25 @@ The design language draws inspiration from:
 Deep backgrounds provide:
 
 - Reduced eye strain for extended use
-- Better contrast for neon accents
+- Better contrast for warm accent colors
 - Professional, technical atmosphere
 - Energy efficiency on OLED displays
 
-### 2. Neon Accents
+### 2. Warm Accents
 
-Strategic use of bright accent colors:
+Strategic use of restrained accent colors:
 
-- **Cyan** (#00ffff) - Primary actions and links
-- **Magenta** (#ff00ff) - Secondary highlights
-- **Purple** (#b366ff) - Tertiary actions
+- **Gold** (`#e7d469`) — Primary actions, active states, links
+- **Dark Red** (`#b60104`) — Secondary highlights, hover, emphasis
+- **Orange** (`#c16b37`) — Tertiary accent
 
-### 3. Technical Typography
+### 3. Bold Typography (70s Character)
 
-Monospace fonts for headings create:
+Anton for headings, Oswald for body:
 
-- Technical authenticity
-- Clear visual hierarchy
-- Strong brand identity
-- Readable at all sizes
+- Anton gives uppercase headings a condensed, poster-like quality
+- Oswald body text reads cleanly at all sizes
+- Consistent uppercase tracking reinforces technical identity
 
 ### 4. Functional Minimalism
 
@@ -52,10 +51,10 @@ Only essential elements:
 
 The design system consists of:
 
-- **[Color Palette](colors.md)** - Semantic color tokens
-- **[Typography](typography.md)** - Font families and scales
-- **[Spacing](../components/ui/container.md)** - Consistent layout rhythm
-- **[Components](../components/ui/button.md)** - Reusable UI elements
+- **[Color Palette](colors.md)** — Semantic color tokens
+- **[Typography](typography.md)** — Font families and scales
+- **[Spacing](../components/ui/container.md)** — Consistent layout rhythm
+- **[Components](../components/ui/button.md)** — Reusable UI elements
 
 ## Image Optimization
 
@@ -98,48 +97,35 @@ The layout automatically handles:
 
 ### CSS Custom Properties
 
-All design tokens are defined as CSS custom properties in `app.css`:
+All design tokens are defined as CSS custom properties in `src/app.css` via the Tailwind `@theme` block:
 
 ```css
-:root {
-  /* Dark base colors */
+@theme {
+  /* Base backgrounds */
   --color-noir: #0a0a0f;
   --color-void: #13131a;
   --color-slate: #1a1a24;
   --color-steel: #2a2a38;
 
   /* Text colors */
-  --color-mist: #8b8b9f;
-  --color-fog: #c0c0d0;
+  --color-mist: #a0a0b8;
+  --color-fog: #e0e0e8;
 
-  /* Neon accents */
-  --color-cyan: #00ffff;
-  --color-magenta: #ff00ff;
-  --color-purple: #b366ff;
-  --color-blue: #4d4dff;
+  /* Warm accents */
+  --color-cyan: #e7d469;      /* gold — primary */
+  --color-orange: #c16b37;    /* orange — secondary */
+  --color-magenta: #b60104;   /* dark red — emphasis */
 
-  /* Fonts */
-  --font-display: 'Cascadia Code', 'Source Code Pro', 'Menlo', 'Consolas', monospace;
-  --font-body: system-ui, -apple-system, 'Segoe UI', 'Roboto', sans-serif;
+  /* Fonts (loaded via Google Fonts) */
+  --font-family-heading: 'Anton', sans-serif;
+  --font-family-body: 'Oswald', sans-serif;
 }
 ```
 
 ### Usage in Components
 
 ```svelte
-<div style="
-  background: var(--color-void);
-  border: 1px solid var(--color-steel);
-  color: var(--color-fog);
-">
-  Component content
-</div>
-```
-
-Or with Tailwind arbitrary values:
-
-```svelte
-<div class="bg-[--color-void] border-[--color-steel] text-[--color-fog]">
+<div class="bg-[--color-void] border border-[--color-steel] text-[--color-fog]">
   Component content
 </div>
 ```
@@ -148,20 +134,18 @@ Or with Tailwind arbitrary values:
 
 The design system maintains WCAG 2.1 AA compliance:
 
-- **Contrast Ratios** - All text meets minimum contrast requirements
-- **Focus Indicators** - Visible focus rings on interactive elements
-- **Semantic HTML** - Proper heading hierarchy and landmarks
-- **Keyboard Navigation** - Full keyboard accessibility
-- **Screen Reader** - ARIA labels where needed
+- **Contrast Ratios** — All text meets minimum contrast requirements
+- **Focus Indicators** — Visible focus rings on interactive elements
+- **Semantic HTML** — Proper heading hierarchy and landmarks
+- **Keyboard Navigation** — Full keyboard accessibility
+- **Screen Reader** — ARIA labels where needed
 
 ## Responsive Design
 
-Mobile-first approach with breakpoints:
+Mobile-first approach with Tailwind breakpoints:
 
-- **sm** - 640px and up
-- **md** - 768px and up (tablet)
-- **lg** - 1024px and up (desktop)
-- **xl** - 1280px and up (large desktop)
+- **md** — 768px and up (tablet)
+- **lg** — 1024px and up (desktop)
 
 ## Next Steps
 

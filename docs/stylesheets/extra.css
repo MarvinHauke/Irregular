@@ -1,11 +1,11 @@
 /* Custom styling for Irregular Instruments documentation */
 
 :root {
-  --md-primary-fg-color: #00ffff;
-  --md-accent-fg-color: #ff00ff;
+  --md-primary-fg-color: #e7d469;   /* --color-cyan (warm gold) */
+  --md-accent-fg-color: #b60104;    /* --color-magenta (dark red) */
 }
 
-/* Enhance code blocks with neon theme */
+/* Enhance code blocks with brand theme */
 .highlight {
   border-left: 3px solid var(--md-primary-fg-color);
 }
@@ -21,13 +21,13 @@
 }
 
 .md-typeset table:not([class]) th {
-  background-color: rgba(0, 255, 255, 0.1);
+  background-color: rgba(231, 212, 105, 0.1);
 }
 
 /* Inline code */
 .md-typeset code {
-  background-color: rgba(0, 255, 255, 0.1);
-  border: 1px solid rgba(0, 255, 255, 0.2);
+  background-color: rgba(231, 212, 105, 0.1);
+  border: 1px solid rgba(231, 212, 105, 0.2);
 }
 
 /* Links */
