@@ -52,6 +52,11 @@ export { default as Container } from './components/ui/Container.svelte';
  */
 export { default as IconBox } from './components/ui/IconBox.svelte';
 
+/**
+ * Card component for DIY project post previews (listing + home feed).
+ */
+export { default as PostCard } from './components/ui/PostCard.svelte';
+
 // Layout Components
 /**
  * The main navigation component with responsive mobile menu.

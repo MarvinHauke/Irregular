@@ -1,0 +1,33 @@
+---
+title: Hello, Workbench
+date: 2026-04-20
+excerpt: A short intro to this blog and what to expect — build logs, repair notes, and the occasional tangent.
+tags: [meta]
+thumbnail: /projects/hello-workbench.svg
+---
+
+# Hello, Workbench
+
+*Published 20 April 2026*
+
+This is the first post — a placeholder while the real write-ups are still in the soldering queue. The idea is to keep a small, honest log of what happens on the bench: repairs, mods, restorations, prototypes, and the occasional tangent.
+
+## What to expect
+
+Each post covers one thing. A failed voice card. A reverse-engineered service manual. A PCB that almost worked. Something short most weeks, something longer when a project is worth it.
+
+## A tiny example
+
+Here's a scrap of code that's about as meaningful as this post:
+
+```ts
+function soldering(iron: Iron, joint: Joint): Joint {
+    return iron.heatTo(350).then(() => joint.flow());
+}
+```
+
+And a quick callout:
+
+> Measure twice. Solder once. Then measure again.
+
+That's it for now. Check back when there's actual work to show.

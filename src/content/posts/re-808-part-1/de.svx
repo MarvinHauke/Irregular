@@ -1,0 +1,123 @@
+---
+title: "RE-808 Bautagebuch — Teil 1: Einführung & Beschaffung"
+date: 2026-04-24
+excerpt: "Ein Dinsync RE-808 Bau beginnt. Im ersten Teil: Was das Kit ist, wo man es bekommt, welche Werkzeuge man braucht — und die Ressourcen, die im Netz wirklich schwer zu finden sind."
+tags: [re-808, dinsync, build-log, drum-machine]
+series: re-808
+part: 1
+---
+
+# RE-808 Bautagebuch — Teil 1: Einführung & Beschaffung
+
+*Veröffentlicht am 24. April 2026*
+
+Dies ist der erste Eintrag eines Bautagebuchs, das meinen Aufbau des Dinsync RE-808 dokumentiert — einem originalgetreuen Klon der Roland TR-808 Drum Machine. Der Bau hat noch nicht begonnen. Dieser Beitrag beschäftigt sich mit Beschaffung und Vorbereitung — und ist gleichzeitig mein Versuch, die Informationen zu bündeln, die derzeit über alte Facebook-Threads, Forenbeiträge und schwer auffindbare Seiten verstreut sind.
+
+Wer denselben Bau plant, spart hoffentlich etwas Zeit.
+
+---
+
+## Was ist die TR-808?
+
+Der Roland TR-808 Rhythm Composer wurde 1980 veröffentlicht. Er war ein kommerzieller Misserfolg — er erzeugte synthetisierte statt gesampelter Drumklänge, und professionelle Schlagzeuger zeigten sich wenig beeindruckt. Roland stellte ihn 1983 ein. Der verbleibende Lagerbestand wurde günstig verkauft und landete so in den Händen von Produzenten in Chicago, Detroit, New York und Miami.
+
+Den Rest kennt man. Die TR-808 ist der Sound von Hip-Hop, House, Techno und Pop. Allein die Bassdrum — eine Sinuswelle durch einen abgestimmten Schaltkreis mit langem Decay — ist eines der wiedererkennbarsten Geräusche der aufgezeichneten Musikgeschichte.
+
+Originale Geräte in funktionsfähigem Zustand kosten heute 1.500–3.000 € und mehr, und die Stimmschaltkreise sind auf Bauteile angewiesen, die zunehmend schwer zu beschaffen sind. Clone-Kits wie der RE-808 machen die Erfahrung zugänglich, ohne dass man 40 Jahre alte japanische Elektronik aufspüren muss.
+
+---
+
+## Der Dinsync RE-808
+
+[Dinsync](https://dinsync.info) ist ein kleines Unternehmen von Paolo Casali, das hochwertige TR-808-Klon-Kits und verwandte Produkte herstellt. Der RE-808 ist ein Durchsteckmontage-Kit, der den originalen 808-Schaltkreis so genau wie möglich nachbildet — diskrete Transistoren, original-spezifizierte ICs, das volle Programm.
+
+Es ist kein Einsteiger-Kit. Es hat fünf Platinen, Hunderte von Bauteilen und ein Kalibrierungsverfahren, das ein Oszilloskop erfordert. Aber es ist auch nicht das komplexeste Kit auf dem Markt, und die Dokumentation — obwohl verteilt — ist generell gut.
+
+### Was im Kit enthalten ist
+
+Der RE-808 wird mit fünf Platinen geliefert:
+
+- **Hauptplatine** — die große Klangerzeugungsplatine. Hier leben die sechs Drum-Voice-Schaltkreise (Bassdrum, Snare, Low/Mid/Hi-Tom, Rimshot/Claves, Handclap, Cowbell und die Hihat-Schaltkreise). Das ist die zeitintensivste Platine.
+- **Netzteilplatine (PSU)** — Stromversorgung und Spannungsregelung. Standardmäßige Durchsteckmontage.
+- **Switchboard** — die 16-Tasten-Sequenzier-Schnittstelle mit beleuchteten Tasten. Hat einige SMD-Bauteile und knifflige LED-Ausrichtungsarbeit.
+- **Voicing Board** — verwaltet das Voice-Selection-Routing. Weniger Bauteile, geringere Komplexität.
+- **Jacks A & B** — zwei kleine Platinen für Audio- und CV-I/O-Anschlüsse.
+
+Alle Platinen, Hardware und die meisten passiven Bauteile sind enthalten. Einiges muss separat beschafft werden.
+
+---
+
+## Was separat beschafft werden muss
+
+Die wichtigsten Dinge, die nicht enthalten sind oder je nach Kit-Version variieren:
+
+**ICs und Transistoren** — Einige Kit-Versionen erfordern die separate Beschaffung bestimmter ICs. Das Original verwendet einen BA662 für den VCA-Bereich und einen IR3109 für das VCF — das sind die schwierigen. Die aktuelle Dinsync-Stückliste prüfen, bevor man etwas bestellt. Substitute existieren (z.B. BA6110 für BA662), aber sie beeinflussen den Klang.
+
+**Transistoren** — Die Hauptplatine verwendet eine Mischung aus NPN- und PNP-Kleinsignal-Transistoren. Einige müssen gematchte Paare sein, damit die Voice-Schaltkreise korrekt arbeiten. Die Stückliste gibt die Typen vor; am besten eine größere Menge kaufen und messen.
+
+**Draht** — Für die interne Verdrahtung zwischen den Platinen. Silikonummantelter Draht verträgt die Hitze besser.
+
+**Lötzinn** — Verbleites 60/40 ist beim Handlöten deutlich einfacher zu verarbeiten. 63/37 ist noch besser. Bleifreies Lot funktioniert, erfordert aber mehr Wärme und Technik.
+
+---
+
+## Benötigte Werkzeuge
+
+**Unbedingt erforderlich:**
+- Temperaturgeregelter Lötkolben mit feiner Spitze. 350°C für verbleites Lot. Ein Hakko FX-888D oder gleichwertiges Gerät ist die Standardempfehlung.
+- Digitalmultimeter für Durchgangsprüfungen und Bauteilverifikation.
+- Flussmittelstift oder -paste zum Reinigen von Lötstellen und Nacharbeiten.
+- Entlötlitze und -pumpe für Fehler.
+- Feine Pinzette für die SMD-Arbeit am Switchboard.
+
+**Für die Kalibrierung (erforderlich, nicht optional):**
+- Oszilloskop — mindestens ein einfaches Zwei-Kanal-DSO. Der Rigol DS1054Z ist die übliche Budget-Empfehlung. Es wird benötigt, um die Voice-Schaltkreise zu kalibrieren und das Tempo zu trimmen.
+- Ein Frequenzzähler hilft, ist aber nicht zwingend erforderlich.
+
+**Nützlich:**
+- Heißluftstation für die SMD-Komponenten am Switchboard, obwohl eine feine Lötkolbenspitze auch funktioniert.
+- Platinenhalter / helfende Hände.
+- Vergrößerung — eine Lupe oder ein Stirnband-Vergrößerer für die SMD-Inspektion.
+
+---
+
+## Reihenfolge des Aufbaus
+
+Gemäß der offiziellen Montageanleitung ist die Reihenfolge:
+
+1. **Gehäusevorbereitung** — DC-Buchsenhalterung, Batteriefach, Abstandshalter und Füße am Bodenpanel montieren, bevor irgendetwas anderes eingebaut wird.
+2. **Hauptplatine** — diese kommt zuerst, weil sie am tiefsten im Gehäuse sitzt und später am schwersten zugänglich ist.
+3. **Voicing Board**
+4. **Netzteilplatine**
+5. **Switchboard** — oberhalb der Hauptplatine montiert.
+6. **Jacks A & B** — die kleinen Audio-Anschlussplatinen.
+7. **Verdrahtung** — alle Verbindungen zwischen den Platinen.
+8. **Kalibrierung** — drei Trimmer auf der Hauptplatine müssen eingestellt werden.
+
+Dieses Bautagebuch folgt dieser Reihenfolge. Jede Platine bekommt ihren eigenen Beitrag.
+
+---
+
+## Ressourcen
+
+Die Dokumentationssituation für dieses Kit ist ehrlich gesagt frustrierend. Hier ist, was wirklich nützlich ist:
+
+**Offiziell:**
+- [Dinsync-Website](https://dinsync.info) — Kit-Bestellung und etwas Dokumentation.
+- Die Build-Guide-PDFs, die mit dem Kit geliefert werden (RE-808 Build Guide v1.0, Switchboard Assembling v1.0, Wiring Guide v1.1). Diese aufbewahren — sie sind die primäre Referenz.
+
+**Community:**
+- Die [Dinsync Facebook-Gruppe](https://www.facebook.com/groups/dinsync) — der größte Teil des Troubleshooting-Wissens lebt hier. Man benötigt einen Facebook-Account und Genehmigung zum Beitritt. Suchen vor dem Posten; viele häufige Probleme wurden bereits behandelt.
+- Der Elektronauts TR-808-Thread — älter, aber enthält nützliche Kalibrierungsnotizen.
+- YouTube-Bautagebücher — Suche nach "RE-808 build" oder "TR-808 clone". Video-Dokumentation der schwierigeren Schritte ist es wert, selbst wenn man die schriftliche Anleitung hat.
+
+**Schaltplan-Referenz:**
+- Das originale Roland TR-808 Service Manual ist weit verbreitet als PDF verfügbar. Der RE-808 folgt ihm genug, dass die Erklärungen auf Schaltungsebene direkt anwendbar sind.
+
+---
+
+## Was als nächstes kommt
+
+Teil 2 behandelt die Hauptplatine — beginnend mit der Gehäusevorbereitung und dann durch die passiven Bauteile, die Transistorauswahl und die IC-Installation. Das ist der größte einzelne Schritt im Aufbau und verdient seinen eigenen ausführlichen Bericht.
+
+Fotos, Bauteilmessungen und eventuelle Abweichungen vom Standardaufbau werden dokumentiert.

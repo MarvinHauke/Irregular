@@ -16,7 +16,7 @@
 	<Container>
 		<div class="text-center">
 			<h1 class="heading-1 mb-6">
-				<span class="text-[--color-cyan]">ABOUT</span> US
+				<span class="text-[var(--color-cyan)]">ABOUT</span> US
 			</h1>
 			<p class="text-hero mx-auto mb-12 max-w-2xl">
 				We're passionate about bringing synthesizers back to life and keeping the music alive.
@@ -31,7 +31,7 @@
 </section>
 
 <!-- Mission Section -->
-<section class="py-20 md:py-32 bg-[--color-surface-elevated]">
+<section class="py-20 md:py-32 bg-[var(--color-surface-elevated)]">
 	<Container>
 		<div class="mx-auto max-w-3xl text-center">
 			<h2 class="heading-2 mb-8">Our Mission</h2>
@@ -109,7 +109,7 @@
 </section>
 
 <!-- Team CTA Section -->
-<section class="py-20 md:py-32 bg-[--color-surface-elevated]">
+<section class="py-20 md:py-32 bg-[var(--color-surface-elevated)]">
 	<Container size="md">
 		<div class="cta-box">
 			<h2 class="heading-2 mb-6">Meet Our Team</h2>

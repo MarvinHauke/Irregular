@@ -1,90 +1,123 @@
 <script lang="ts">
-	import { Container, Button, Card, IconBox } from '$lib';
-	import { Wrench, Sparkles, Zap } from 'lucide-svelte';
+	import { page } from '$app/stores';
+	import { Container, Button, Card, IconBox, PostCard } from '$lib';
+	import { clampText } from '$lib/actions/clampText';
+	import { services } from '$lib/data/services';
+	import { postsFor } from '$lib/data/projects';
+	import { getLocale, localize, translate } from '$lib/i18n';
+	import { Wrench, Sparkles, Cpu } from 'lucide-svelte';
+
+	const featuredServices = services.filter((s) => s.featured);
+
+	const iconMap: Record<string, typeof Wrench> = {
+		Wrench,
+		Sparkles,
+		Cpu
+	};
+
+	const locale = $derived(getLocale($page.url.pathname));
+	const latestPosts = $derived(postsFor(locale).slice(0, 3));
+	const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
 </script>
 
 <svelte:head>
-	<title>Irregular Instruments - Synth Repair & Circuit Care</title>
+	<title>Irregular Instruments — DIY electronics & synth repair notes</title>
 	<meta
 		name="description"
-		content="Expert synth repair and circuit care for vintage and modern instruments. Professional restoration and modification services."
+		content="Build logs, repair notes, and circuit write-ups from Marvin Hauke. Also offering professional synth repair, restoration, and electronic development services."
 	/>
 </svelte:head>
 
-<!-- Hero Section -->
-<section class="py-20 md:py-32">
-	<Container>
-		<div class="text-center">
-			<h1 class="heading-1 mb-6">
-				<span class="text-[--color-cyan]">IRREGULAR</span>
-				INSTRUMENTS
-			</h1>
-			<p class="text-hero mx-auto mb-12 max-w-2xl">
-				Synth repair and circuit care for vintage and modern instruments. Bringing your gear back to
-				life with precision and expertise.
-			</p>
-			<div class="flex flex-wrap justify-center gap-4">
-				<Button variant="primary" size="lg" href="/contact">Contact</Button>
-				<Button variant="outline" size="lg" href="/blog">View References</Button>
+<!-- Hero -->
+<section class="border-b border-[var(--color-border)] py-16 md:py-24">
+	<Container size="md">
+		<div class="max-w-2xl">
+			<p class="mb-3 text-sm font-medium text-[var(--color-accent)]">{t('home.eyebrow')}</p>
+			<h1 class="heading-1 mb-5">{t('home.heroTitle')}</h1>
+			<p class="text-hero mb-8">{t('home.heroBody')}</p>
+			<div class="flex flex-wrap gap-3">
+				<Button variant="primary" href={localize('/projects', locale)}>
+					{t('home.cta.projects')}
+				</Button>
+				<Button variant="outline" href={localize('/services', locale)}>
+					{t('home.cta.services')}
+				</Button>
 			</div>
 		</div>
 	</Container>
 </section>
 
-<!-- Services Section -->
-<section class="py-20 md:py-32">
-	<Container>
-		<h2 class="heading-2 mb-16 text-center">Services</h2>
-		<div class="grid gap-8 md:grid-cols-3">
-			<Card>
-				<IconBox>
-					{#snippet icon()}
-						<Wrench size={32} />
-					{/snippet}
-				</IconBox>
-				<h3 class="heading-3 mb-4">Repair & Maintenance</h3>
-				<p class="text-body-secondary">
-					Expert diagnosis and repair of vintage and modern synthesizers. From simple fixes to
-					complex circuit care and board-level repairs.
-				</p>
-			</Card>
-			<Card>
-				<IconBox color="magenta">
-					{#snippet icon()}
-						<Sparkles size={32} />
-					{/snippet}
-				</IconBox>
-				<h3 class="heading-3 mb-4">Restoration</h3>
-				<p class="text-body-secondary">
-					Complete restoration services to bring your classic synthesizers back to their original
-					glory and sonic character.
-				</p>
-			</Card>
-			<Card>
-				<IconBox>
-					{#snippet icon()}
-						<Zap size={32} />
-					{/snippet}
-				</IconBox>
-				<h3 class="heading-3 mb-4">Modifications</h3>
-				<p class="text-body-secondary">
-					Custom modifications and upgrades to enhance your synth's capabilities and expand its
-					sonic palette.
-				</p>
-			</Card>
+<!-- Latest projects -->
+<section class="py-16 md:py-20">
+	<Container size="lg">
+		<div class="mb-8 flex items-end justify-between">
+			<h2 class="heading-2">{t('home.latest.title')}</h2>
+			<a
+				href={localize('/projects', locale)}
+				class="hidden text-sm font-medium text-[var(--color-accent)] hover:text-[var(--color-accent-hover)] sm:inline"
+			>
+				{t('home.latest.all')}
+			</a>
+		</div>
+
+		{#if latestPosts.length === 0}
+			<p class="text-body-secondary">{t('home.latest.empty')}</p>
+		{:else}
+			<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+				{#each latestPosts as post (post.slug)}
+					<PostCard {post} compact />
+				{/each}
+			</div>
+		{/if}
+	</Container>
+</section>
+
+<!-- Services strip -->
+<section class="border-t border-[var(--color-border)] bg-[var(--color-surface)] py-16 md:py-20">
+	<Container size="lg">
+		<div class="mb-8 max-w-2xl">
+			<h2 class="heading-2 mb-3">{t('home.services.title')}</h2>
+			<p class="text-body-secondary">{t('home.services.body')}</p>
+		</div>
+
+		<div class="grid gap-6 md:grid-cols-3">
+			{#each featuredServices as service (service.id)}
+				<a
+					href={localize(`/services/${service.id}`, locale)}
+					class="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2"
+				>
+					<Card>
+						<IconBox>
+							{#snippet icon()}
+								{@const IconComponent = iconMap[service.icon] ?? Wrench}
+								<IconComponent size={22} />
+							{/snippet}
+						</IconBox>
+						<h3 class="heading-4 mb-2">{service.title}</h3>
+						<p
+							class="text-body-secondary"
+							use:clampText={{ text: service.shortDescription, lines: 3, font: '400 16px Inter', lineHeight: 26 }}
+						>{service.shortDescription}</p>
+					</Card>
+				</a>
+			{/each}
+		</div>
+
+		<div class="mt-8">
+			<Button variant="ghost" href={localize('/services', locale)}>{t('home.services.all')}</Button>
 		</div>
 	</Container>
 </section>
 
-<!-- CTA Section -->
-<section class="py-20 md:py-32">
+<!-- About / contact CTA -->
+<section class="py-16 md:py-20">
 	<Container size="md">
 		<div class="cta-box">
-			<h2 class="heading-2 mb-6">Do you want to know more about us?</h2>
-			<p class="text-lead mb-8">
-				Get in touch to discuss your synth repair and circuit care needs. We're here to help.
-			</p>
-			<Button variant="primary" href="/about" size="lg">Contact Us</Button>
+			<h2 class="heading-3 mb-3">{t('home.contact.title')}</h2>
+			<p class="text-body-secondary mb-6">{t('home.contact.body')}</p>
+			<Button variant="primary" href={localize('/contact', locale)}>
+				{t('home.contact.cta')}
+			</Button>
 		</div>
 	</Container>
 </section>

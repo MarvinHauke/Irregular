@@ -1,0 +1,33 @@
+---
+title: Hallo, Werkbank
+date: 2026-04-20
+excerpt: Eine kurze Einführung in dieses Blog und was dich erwartet — Build-Logs, Reparaturnotizen und gelegentliche Abstecher.
+tags: [meta]
+thumbnail: /projects/hello-workbench.svg
+---
+
+# Hallo, Werkbank
+
+*Veröffentlicht am 20. April 2026*
+
+Das hier ist der erste Beitrag — ein Platzhalter, während die echten Write-ups noch in der Lötwarteschlange liegen. Die Idee ist, ein kleines, ehrliches Logbuch zu führen: Reparaturen, Modifikationen, Restaurationen, Prototypen und gelegentliche Abstecher.
+
+## Was dich erwartet
+
+Jeder Beitrag behandelt eine Sache. Eine defekte Voice Card. Ein rückentwickeltes Service-Manual. Eine Platine, die fast funktioniert hat. Meist kurz, manchmal länger — wenn das Projekt es wert ist.
+
+## Ein kleines Beispiel
+
+Hier ein Codeschnipsel, der etwa so aussagekräftig ist wie dieser Beitrag:
+
+```ts
+function loeten(loetkolben: Loetkolben, stelle: Stelle): Stelle {
+    return loetkolben.heizeAuf(350).then(() => stelle.fliessen());
+}
+```
+
+Und noch ein kurzer Hinweis:
+
+> Zweimal messen. Einmal löten. Dann nochmal messen.
+
+Das war's fürs Erste. Schau wieder vorbei, wenn es echte Arbeit zu zeigen gibt.

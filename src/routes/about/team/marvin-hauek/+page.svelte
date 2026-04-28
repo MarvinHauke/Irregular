@@ -126,7 +126,7 @@
 		<div class="mb-8">
 			<a
 				href="/about/team"
-				class="inline-flex items-center gap-2 text-[--color-text-secondary] transition-colors hover:text-[--color-cyan]"
+				class="inline-flex items-center gap-2 text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-cyan)]"
 			>
 				<ArrowLeft size={20} />
 				<span>Back to Team</span>
@@ -138,16 +138,16 @@
 			<!-- Profile Image/Avatar -->
 			<div>
 				<div
-					class="mb-6 flex aspect-square w-full items-center justify-center rounded-lg bg-gradient-to-br from-[--color-cyan]/20 to-[--color-magenta]/20 border border-[--color-steel]"
+					class="mb-6 flex aspect-square w-full items-center justify-center rounded-lg bg-gradient-to-br from-[var(--color-cyan)]/20 to-[var(--color-magenta)]/20 border border-[var(--color-steel)]"
 				>
-					<span class="text-9xl font-bold text-[--color-cyan]">MH</span>
+					<span class="text-9xl font-bold text-[var(--color-cyan)]">MH</span>
 				</div>
 
 				<!-- Contact Links -->
 				<div class="flex gap-4 justify-center">
 					<a
 						href="mailto:marvin@irregular-instruments.com"
-						class="flex items-center gap-2 rounded-lg border border-[--color-steel] bg-[--color-void]/50 px-4 py-2 text-[--color-text-secondary] transition-colors hover:border-[--color-cyan]/50 hover:text-[--color-cyan]"
+						class="flex items-center gap-2 rounded-lg border border-[var(--color-steel)] bg-[var(--color-void)]/50 px-4 py-2 text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-cyan)]/50 hover:text-[var(--color-cyan)]"
 						aria-label="Email Marvin"
 					>
 						<Mail size={20} />
@@ -157,7 +157,7 @@
 						href="https://github.com/MarvinHauke"
 						target="_blank"
 						rel="noopener noreferrer"
-						class="flex items-center gap-2 rounded-lg border border-[--color-steel] bg-[--color-void]/50 px-4 py-2 text-[--color-text-secondary] transition-colors hover:border-[--color-cyan]/50 hover:text-[--color-cyan]"
+						class="flex items-center gap-2 rounded-lg border border-[var(--color-steel)] bg-[var(--color-void)]/50 px-4 py-2 text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-cyan)]/50 hover:text-[var(--color-cyan)]"
 						aria-label="Marvin on GitHub"
 					>
 						<Github size={20} />
@@ -169,9 +169,9 @@
 			<!-- Profile Info -->
 			<div>
 				<h1 class="heading-1 mb-4">
-					Marvin <span class="text-[--color-cyan]">Hauek</span>
+					Marvin <span class="text-[var(--color-cyan)]">Hauek</span>
 				</h1>
-				<p class="text-lead mb-6 text-[--color-text-secondary]">
+				<p class="text-lead mb-6 text-[var(--color-text-secondary)]">
 					Founder & Lead Technician
 				</p>
 				<p class="text-body mb-6">
@@ -191,10 +191,10 @@
 </section>
 
 <!-- Skills Section -->
-<section class="bg-[--color-surface-elevated] py-20 md:py-32">
+<section class="bg-[var(--color-surface-elevated)] py-20 md:py-32">
 	<Container>
 		<h2 class="heading-2 mb-12 text-center">
-			<span class="text-[--color-cyan]">TECHNICAL</span> EXPERTISE
+			<span class="text-[var(--color-cyan)]">TECHNICAL</span> EXPERTISE
 		</h2>
 		<div class="grid gap-8 md:grid-cols-2">
 			{#each skills as skill}
@@ -208,7 +208,7 @@
 					<ul class="space-y-2">
 						{#each skill.items as item}
 							<li class="text-body-secondary flex items-start">
-								<span class="mr-2 text-[--color-cyan]">•</span>
+								<span class="mr-2 text-[var(--color-cyan)]">•</span>
 								<span>{item}</span>
 							</li>
 						{/each}
@@ -223,19 +223,19 @@
 <section class="py-20 md:py-32">
 	<Container>
 		<h2 class="heading-2 mb-12 text-center">
-			<span class="text-[--color-cyan]">PROFESSIONAL</span> EXPERIENCE
+			<span class="text-[var(--color-cyan)]">PROFESSIONAL</span> EXPERIENCE
 		</h2>
 		<div class="space-y-8">
 			{#each experiences as exp}
-				<Card class="hover:border-[--color-cyan]/50">
+				<Card class="hover:border-[var(--color-cyan)]/50">
 					<div class="mb-4 flex flex-wrap items-start justify-between gap-4">
 						<div>
 							<h3 class="heading-3 mb-2">{exp.title}</h3>
-							<p class="text-body font-semibold text-[--color-cyan]">{exp.company}</p>
+							<p class="text-body font-semibold text-[var(--color-cyan)]">{exp.company}</p>
 							<p class="text-body-secondary text-sm">{exp.location}</p>
 						</div>
 						<div
-							class="rounded-lg border border-[--color-steel] bg-[--color-void]/50 px-4 py-2 text-sm text-[--color-text-secondary]"
+							class="rounded-lg border border-[var(--color-steel)] bg-[var(--color-void)]/50 px-4 py-2 text-sm text-[var(--color-text-secondary)]"
 						>
 							{exp.period}
 						</div>
@@ -245,7 +245,7 @@
 						<div class="flex flex-wrap gap-2">
 							{#each exp.highlights as highlight}
 								<span
-									class="rounded-lg border border-[--color-steel] bg-[--color-void]/50 px-3 py-1 text-xs text-[--color-text-secondary]"
+									class="rounded-lg border border-[var(--color-steel)] bg-[var(--color-void)]/50 px-3 py-1 text-xs text-[var(--color-text-secondary)]"
 								>
 									{highlight}
 								</span>
@@ -259,10 +259,10 @@
 </section>
 
 <!-- Education Section -->
-<section class="bg-[--color-surface-elevated] py-20 md:py-32">
+<section class="bg-[var(--color-surface-elevated)] py-20 md:py-32">
 	<Container size="md">
 		<h2 class="heading-2 mb-12 text-center">
-			<span class="text-[--color-cyan]">EDUCATION</span>
+			<span class="text-[var(--color-cyan)]">EDUCATION</span>
 		</h2>
 		<div class="space-y-6">
 			{#each education as edu}
@@ -270,10 +270,10 @@
 					<div class="flex items-start justify-between gap-4">
 						<div>
 							<div class="mb-2 flex items-center gap-3">
-								<GraduationCap size={24} class="text-[--color-cyan]" />
+								<GraduationCap size={24} class="text-[var(--color-cyan)]" />
 								<h3 class="heading-3">{edu.degree}</h3>
 							</div>
-							<p class="text-body text-[--color-text-secondary]">{edu.institution}</p>
+							<p class="text-body text-[var(--color-text-secondary)]">{edu.institution}</p>
 						</div>
 						<span class="text-body-secondary text-sm whitespace-nowrap">{edu.period}</span>
 					</div>
@@ -307,7 +307,7 @@
 </section>
 
 <!-- CTA Section -->
-<section class="bg-[--color-surface-elevated] py-20 md:py-32">
+<section class="bg-[var(--color-surface-elevated)] py-20 md:py-32">
 	<Container size="md">
 		<div class="text-center">
 			<h2 class="heading-2 mb-6">Work With Marvin</h2>

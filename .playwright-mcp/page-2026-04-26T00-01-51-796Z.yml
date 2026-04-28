@@ -1,0 +1,103 @@
+- generic [ref=e3]:
+  - navigation [ref=e4]:
+    - generic [ref=e6]:
+      - link "Irregular Instruments" [ref=e7] [cursor=pointer]:
+        - /url: /
+        - img "Irregular Instruments" [ref=e8]
+      - generic [ref=e9]:
+        - link "Projects" [ref=e10] [cursor=pointer]:
+          - /url: /projects
+        - link "Services" [ref=e12] [cursor=pointer]:
+          - /url: /services
+          - text: Services
+          - img [ref=e13]
+        - link "About" [ref=e16] [cursor=pointer]:
+          - /url: /about
+          - text: About
+          - img [ref=e17]
+        - link "Contact" [ref=e19] [cursor=pointer]:
+          - /url: /contact
+        - link "Switch language to DE" [ref=e20] [cursor=pointer]:
+          - /url: /de
+          - text: DE
+  - main [ref=e21]:
+    - generic [ref=e24]:
+      - paragraph [ref=e25]: Irregular Instruments
+      - heading "DIY electronics, from the workbench." [level=1] [ref=e26]
+      - paragraph [ref=e27]: Build logs, repair notes, and circuit write-ups by Marvin Hauke. When the posts aren't enough, there's also a small repair and development practice for vintage and modern instruments.
+      - generic [ref=e28]:
+        - link "Read the projects" [ref=e29] [cursor=pointer]:
+          - /url: /projects
+        - link "See services" [ref=e30] [cursor=pointer]:
+          - /url: /services
+    - generic [ref=e32]:
+      - generic [ref=e33]:
+        - heading "Latest projects" [level=2] [ref=e34]
+        - link "All projects →" [ref=e35] [cursor=pointer]:
+          - /url: /projects
+      - generic [ref=e36]:
+        - article [ref=e37]:
+          - generic [ref=e38]:
+            - generic [ref=e39]:
+              - time [ref=e40]: 24 April 2026
+              - generic [ref=e41]: ·
+              - generic [ref=e42]: re-808, dinsync, build-log, drum-machine
+            - 'heading "RE-808 Build Log — Part 1: Introduction & Sourcing" [level=3] [ref=e43]':
+              - 'link "RE-808 Build Log — Part 1: Introduction & Sourcing" [ref=e44] [cursor=pointer]':
+                - /url: /projects/re-808-part-1
+            - paragraph [ref=e45]: "Starting a Dinsync RE-808 build. In this first post: what the kit is, where to get it, what tool…"
+            - link "Read more →" [ref=e46] [cursor=pointer]:
+              - /url: /projects/re-808-part-1
+        - article [ref=e47]:
+          - link [ref=e48] [cursor=pointer]:
+            - /url: /projects/hello-workbench
+          - generic [ref=e49]:
+            - generic [ref=e50]:
+              - time [ref=e51]: 20 April 2026
+              - generic [ref=e52]: ·
+              - generic [ref=e53]: meta
+            - heading "Hello, Workbench" [level=3] [ref=e54]:
+              - link "Hello, Workbench" [ref=e55] [cursor=pointer]:
+                - /url: /projects/hello-workbench
+            - paragraph [ref=e56]: A short intro to this blog and what to expect — build logs, repair notes, and the occasional ta…
+            - link "Read more →" [ref=e57] [cursor=pointer]:
+              - /url: /projects/hello-workbench
+    - generic [ref=e59]:
+      - generic [ref=e60]:
+        - heading "Services" [level=2] [ref=e61]
+        - paragraph [ref=e62]: Hands-on work on vintage and modern instruments, alongside custom electronics and firmware.
+      - generic [ref=e63]:
+        - link "Repair & Maintenance Expert diagnosis and repair of vintage and modern synthesizers. From simple fixes to complex circuit care and board-level repairs." [ref=e64] [cursor=pointer]:
+          - /url: /services/repair
+          - generic [ref=e65]:
+            - img [ref=e67]
+            - heading "Repair & Maintenance" [level=3] [ref=e69]
+            - paragraph [ref=e70]: Expert diagnosis and repair of vintage and modern synthesizers. From simple fixes to complex circuit care and board…
+        - link "Restoration Complete restoration services to bring your classic synthesizers back to their original glory and sonic character." [ref=e71] [cursor=pointer]:
+          - /url: /services/restoration
+          - generic [ref=e72]:
+            - img [ref=e74]
+            - heading "Restoration" [level=3] [ref=e77]
+            - paragraph [ref=e78]: Complete restoration services to bring your classic synthesizers back to their original glory and sonic character.
+        - link "Electronic Development & Prototyping Custom PCB design and audio circuit development. From concept to production-ready designs for music hardware and specialized electronics." [ref=e79] [cursor=pointer]:
+          - /url: /services/electronic-development
+          - generic [ref=e80]:
+            - img [ref=e82]
+            - heading "Electronic Development & Prototyping" [level=3] [ref=e85]
+            - paragraph [ref=e86]: Custom PCB design and audio circuit development. From concept to production-ready designs for music ha…
+      - link "All services →" [ref=e88] [cursor=pointer]:
+        - /url: /services
+    - generic [ref=e91]:
+      - heading "Have an instrument that needs help?" [level=2] [ref=e92]
+      - paragraph [ref=e93]: Whether it's a broken voice card or a half-finished build, drop a line and we can talk it through.
+      - link "Get in touch" [ref=e94] [cursor=pointer]:
+        - /url: /contact
+  - contentinfo [ref=e95]:
+    - generic [ref=e97]:
+      - generic [ref=e98]: Irregular Instruments
+      - generic [ref=e99]:
+        - link "Impressum" [ref=e100] [cursor=pointer]:
+          - /url: /impressum
+        - link "Datenschutz" [ref=e101] [cursor=pointer]:
+          - /url: /datenschutz
+      - paragraph [ref=e103]: © 2026 Marvin Hauke

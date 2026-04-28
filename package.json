@@ -54,6 +54,7 @@
 		"vitest-browser-svelte": "^1.1.0"
 	},
 	"dependencies": {
+		"@chenglou/pretext": "^0.0.6",
 		"lucide-svelte": "^0.546.0",
 		"resend": "^6.2.2",
 		"vite-imagetools": "^9.0.0",

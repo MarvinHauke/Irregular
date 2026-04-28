@@ -38,7 +38,7 @@
 		<div class="mb-8">
 			<a
 				href="/about"
-				class="inline-flex items-center gap-2 text-[--color-text-secondary] transition-colors hover:text-[--color-cyan]"
+				class="inline-flex items-center gap-2 text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-cyan)]"
 			>
 				<ArrowLeft size={20} />
 				<span>Back to About</span>
@@ -47,7 +47,7 @@
 
 		<div class="mb-16 text-center">
 			<h1 class="heading-1 mb-6">
-				<span class="text-[--color-cyan]">OUR</span> TEAM
+				<span class="text-[var(--color-cyan)]">OUR</span> TEAM
 			</h1>
 			<p class="text-lead mx-auto max-w-2xl">
 				Meet the passionate experts dedicated to bringing your synthesizers back to life.
@@ -66,9 +66,9 @@
 							/>
 						{:else}
 							<div
-								class="mb-4 flex h-48 w-full items-center justify-center rounded-lg bg-[--color-surface-elevated]"
+								class="mb-4 flex h-48 w-full items-center justify-center rounded-lg bg-[var(--color-surface-elevated)]"
 							>
-								<span class="text-6xl font-bold text-[--color-cyan]">
+								<span class="text-6xl font-bold text-[var(--color-cyan)]">
 									{member.name
 										.split(' ')
 										.map((n) => n[0])
@@ -95,7 +95,7 @@
 						{#if member.email}
 							<a
 								href="mailto:{member.email}"
-								class="text-[--color-text-secondary] transition-colors hover:text-[--color-cyan]"
+								class="text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-cyan)]"
 								aria-label="Email {member.name}"
 							>
 								<Mail size={20} />
@@ -106,7 +106,7 @@
 								href={member.linkedin}
 								target="_blank"
 								rel="noopener noreferrer"
-								class="text-[--color-text-secondary] transition-colors hover:text-[--color-cyan]"
+								class="text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-cyan)]"
 								aria-label="{member.name} on LinkedIn"
 							>
 								<Linkedin size={20} />
@@ -117,7 +117,7 @@
 								href={member.github}
 								target="_blank"
 								rel="noopener noreferrer"
-								class="text-[--color-text-secondary] transition-colors hover:text-[--color-cyan]"
+								class="text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-cyan)]"
 								aria-label="{member.name} on GitHub"
 							>
 								<Github size={20} />

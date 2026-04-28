@@ -1,0 +1,123 @@
+---
+title: "RE-808 Build Log — Part 1: Introduction & Sourcing"
+date: 2026-04-24
+excerpt: "Starting a Dinsync RE-808 build. In this first post: what the kit is, where to get it, what tools you need, and the resources that are genuinely hard to find online."
+tags: [re-808, dinsync, build-log, drum-machine]
+series: re-808
+part: 1
+---
+
+# RE-808 Build Log — Part 1: Introduction & Sourcing
+
+*Published 24 April 2026*
+
+This is the first entry in a build log documenting my assembly of the Dinsync RE-808 — a faithful clone of the Roland TR-808 drum machine. The build hasn't started yet. This post is about sourcing and preparation, and it's also my attempt to collect the information that's currently scattered across old Facebook threads, forum posts, and hard-to-navigate sites.
+
+If you're planning the same build, hopefully this saves you some time.
+
+---
+
+## What is the TR-808?
+
+The Roland TR-808 Rhythm Composer was released in 1980. It was a commercial failure at launch — it used synthesized rather than sampled drum sounds, and professional drummers weren't impressed. Roland discontinued it in 1983. The remaining stock sold cheap, which put it in the hands of producers in Chicago, Detroit, New York, and Miami.
+
+The rest is history. The TR-808 is the sound of hip-hop, house, techno, and pop. The bass drum alone — a sine wave through a tuned circuit, decaying slowly — is one of the most recognizable sounds in recorded music.
+
+Original units in working condition now sell for €1,500–€3,000+, and the voice circuits rely on components that are increasingly difficult to source. Clone kits like the RE-808 exist to make the experience accessible without hunting for 40-year-old Japanese electronics.
+
+---
+
+## The Dinsync RE-808
+
+[Dinsync](https://dinsync.info) is a small operation run by Paolo Casali that produces high-quality TR-808 clone kits and related products. The RE-808 is a through-hole kit targeting the original 808 circuit as closely as possible — discrete transistors, original-spec ICs, the whole thing.
+
+It's not a beginner kit. It has five PCBs, hundreds of components, and a calibration procedure that requires an oscilloscope. But it's also not the most complex kit out there, and the documentation — while spread around — is generally good.
+
+### What's in the kit
+
+The RE-808 ships with five PCBs:
+
+- **Main PCB** — the large voice generation board. This is where the six drum voice circuits live (bass drum, snare, low/mid/hi tom, rimshot/claves, handclap, cowbell, and the hihat circuits). It's the most time-intensive board by far.
+- **PSU PCB** — power supply and regulation. Standard through-hole work.
+- **Switchboard PCB** — the 16-button step sequencer interface with illuminated buttons. Has some SMD components and finicky LED alignment work.
+- **Voicing Board** — handles voice selection routing. Fewer components, lower complexity.
+- **Jacks A & B** — two small boards for audio and CV I/O connectors.
+
+All the PCBs, hardware, and most passive components are included. You'll need to source some things separately.
+
+---
+
+## What You Need to Source Separately
+
+The main things not included or that vary by kit version:
+
+**ICs and transistors** — Some versions of the kit require you to source specific ICs. The original TR-808 uses a BA662 for the VCA section and an IR3109 for the VCF — these are the hard ones. Check the current Dinsync BOM before ordering anything. Substitutes exist (e.g. BA6110 for BA662), but they affect the sound.
+
+**Transistors** — The main board uses a mix of NPN and PNP small-signal transistors. Some need to be matched pairs for the voice circuits to track correctly. The BOM specifies types; buy a quantity and measure them.
+
+**Wire** — For internal wiring between boards. Silicone-insulated wire handles the heat better.
+
+**Solder** — Leaded 60/40 is significantly easier to work with for hand-soldering. 63/37 is even better if you can find it. Lead-free is fine but requires more heat and technique.
+
+---
+
+## Tools Required
+
+**Essential:**
+- Temperature-controlled soldering iron with a fine tip. 350°C / 660°F for leaded solder. A Hakko FX-888D or equivalent is the standard recommendation.
+- Digital multimeter for continuity checks and component verification.
+- Flux pen or flux paste for cleaning up joints and reworking.
+- Solder wick and a pump for desoldering mistakes.
+- Fine tweezers for the SMD work on the switchboard.
+
+**For calibration (required, not optional):**
+- Oscilloscope — at minimum a basic two-channel DSO. The Rigol DS1054Z is the usual budget recommendation. You need it to calibrate the voice circuits and trim the tempo.
+- Frequency counter helps but isn't strictly required.
+
+**Nice to have:**
+- Hot air station for the switchboard SMD components, though a fine iron tip works too.
+- PCB holder / helping hands.
+- Magnification — a loupe or headband magnifier for SMD inspection.
+
+---
+
+## Build Order
+
+Per the official assembly guide, the sequence is:
+
+1. **Case preparation** — install DC socket bracket, battery tray, spacers, and feet on the bottom panel before anything else goes in.
+2. **Main PCB** — this comes first because it's mounted lowest in the case and hardest to reach later.
+3. **Voicing Board**
+4. **PSU PCB**
+5. **Switchboard PCB** — mounted above the main board.
+6. **Jacks A & B** — the small audio connector boards.
+7. **Wiring** — all the interconnects between boards.
+8. **Calibration** — three trimmers on the main board need adjustment.
+
+This build log will follow that order. Each PCB gets its own post.
+
+---
+
+## Resources
+
+The documentation situation for this kit is genuinely frustrating. Here's what's actually useful:
+
+**Official:**
+- [Dinsync website](https://dinsync.info) — kit ordering and some documentation.
+- The build guide PDFs that ship with the kit (RE-808 Build Guide v1.0, Switchboard Assembling v1.0, Wiring Guide v1.1). Keep these. They're the primary reference.
+
+**Community:**
+- The [Dinsync Facebook group](https://www.facebook.com/groups/dinsync) — most of the troubleshooting knowledge lives here. You'll need a Facebook account and approval to join. Search before posting; a lot of common issues have been covered.
+- The [Elektronauts TR-808 thread](https://www.elektronauts.com) — older but has useful calibration notes.
+- YouTube build logs — search "RE-808 build" or "TR-808 clone". Video documentation of the harder steps is worth watching even if you have the written guide.
+
+**Schematic reference:**
+- The original Roland TR-808 service manual is widely available as a PDF. The RE-808 follows it closely enough that the circuit-level explanations are directly applicable.
+
+---
+
+## What's Next
+
+Part 2 will cover the Main PCB — starting with the case prep and working through the passive components, transistor selection, and IC installation. That's the biggest single step in the build and deserves its own extended write-up.
+
+Photos, component measurements, and any deviations from the standard build will be documented as I go.
