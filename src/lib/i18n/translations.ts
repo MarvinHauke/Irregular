@@ -20,7 +20,7 @@ const dict = {
 		'home.eyebrow': 'Irregular Instruments',
 		'home.heroTitle': 'DIY electronics, from the workbench.',
 		'home.heroBody':
-			"Build logs, repair notes, and circuit write-ups by Marvin Hauke. When the posts aren't enough, there's also a small repair and development practice for vintage and modern instruments.",
+			'Build logs, repair notes, and circuit write-ups by Marvin Hauke — alongside professional repair, restoration, and custom electronics development for vintage and modern instruments.',
 		'home.cta.projects': 'Read the projects',
 		'home.cta.services': 'See services',
 
@@ -41,7 +41,7 @@ const dict = {
 	de: {
 		'nav.projects': 'Projekte',
 		'nav.services': 'Leistungen',
-		'nav.about': 'Über',
+		'nav.about': 'Über uns',
 		'nav.contact': 'Kontakt',
 		'nav.toggleMenu': 'Menü umschalten',
 		'nav.services.all': 'Alle Leistungen',
@@ -50,13 +50,13 @@ const dict = {
 		'nav.services.modifications': 'Modifikationen',
 		'nav.services.electronic': 'Elektronikentwicklung',
 		'nav.services.software': 'Softwareentwicklung',
-		'nav.about.about': 'Über',
+		'nav.about.about': 'Über uns',
 		'nav.about.team': 'Team',
 
 		'home.eyebrow': 'Irregular Instruments',
 		'home.heroTitle': 'DIY-Elektronik direkt von der Werkbank.',
 		'home.heroBody':
-			'Build Logs, Reparaturnotizen und Schaltungsbeschreibungen von Marvin Hauke. Wenn die Beiträge nicht ausreichen, gibt es außerdem eine kleine Werkstatt für Reparatur und Entwicklung — für klassische und moderne Instrumente.',
+			'Build Logs, Reparaturnotizen und Schaltungsbeschreibungen von Marvin Hauke — dazu professionelle Reparatur, Restaurierung und Elektronikentwicklung für Vintage- und moderne Instrumente.',
 		'home.cta.projects': 'Projekte lesen',
 		'home.cta.services': 'Leistungen ansehen',
 
