@@ -14,7 +14,9 @@ docs/
 │   └── hover-interactions.md # Interaction patterns and motion
 ├── roadmap/
 │   ├── animations.md        # Planned animation stack (GSAP, Matter.js)
-│   └── scroll-cable.md      # The winding cable concept for scroll storytelling
+│   ├── scroll-cable.md      # The winding cable concept for scroll storytelling
+│   ├── customer-database.md # Customer DB decision log: repair CRM + digital shop
+│   └── database-implementation.md # Detailed Supabase+Stripe shop implementation plan
 └── RE-808.Docs/             # Hardware documentation for the RE-808 build
 ```
 
